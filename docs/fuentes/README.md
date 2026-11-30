@@ -87,7 +87,7 @@ El video dura 60 s, con ritmo de tráiler: el caos de fin de mes, el logo, «Lo 
 
 ### Video en el README
 
-GitHub solo reproduce dentro del README los videos subidos como adjunto, de hasta 10 MB. `video/web.py` arma esa versión (720p, unos 9 MB, con el logo como primer cuadro para que la vista previa no quede negra) en `docs/media/factorum-web.mp4`; con `--video` toma otro 1080p (por ejemplo, el de otra música). Se arrastra el archivo a un comentario de GitHub sin publicarlo, y el enlace `https://github.com/user-attachments/assets/...` que devuelve va solo en una línea del README, donde está el comentario `<!-- VIDEO: ... -->`.
+GitHub solo reproduce dentro del README los videos subidos como adjunto, de hasta 10 MB. `video/web.py` arma esa versión (720p, unos 9 MB, con el logo como primer cuadro para que la vista previa no quede negra) en `docs/media/factorum-web.mp4`; con `--video` toma otro 1080p (por ejemplo, el de otra música). Se arrastra el archivo a un comentario de GitHub sin publicarlo, y el enlace `https://github.com/user-attachments/assets/...` que devuelve va solo en una línea del README, en lugar del adelanto animado (hoy el README muestra `adelanto.gif` con un enlace al mp4 de 1080p).
 
 ### Adelanto animado
 

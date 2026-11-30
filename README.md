@@ -17,9 +17,9 @@ Lector self-hosted de facturas y tickets de ARCA para estudios contables: lee el
 
 </div>
 
-<!-- VIDEO: pegar acá el enlace user-attachments de docs/media/factorum-web.mp4 -->
+<div align="center"><a href="docs/media/factorum.mp4"><img src="docs/media/adelanto.gif" alt="Adelanto del video de Factorum: tocalo para ver el video completo" width="100%"></a></div>
 
-<div align="center"><sub>Factorum en 60 segundos, con sonido. En alta definición: <a href="docs/media/factorum.mp4">factorum.mp4 (1080p)</a>. La música es original y sintetizada, sin samples; tiene tres versiones (heroica, de pulso y emotiva) y se elige al generar el video: <a href="docs/fuentes/README.md#video-y-música">docs/fuentes</a>.</sub></div>
+<div align="center"><sub>Un adelanto: <b>tocalo para ver Factorum en 60 segundos, con sonido</b> (<a href="docs/media/factorum.mp4">factorum.mp4, 1080p</a>). La música es original y sintetizada, sin samples; tiene tres versiones (heroica, de pulso y emotiva) y se elige al generar el video: <a href="docs/fuentes/README.md#video-y-música">docs/fuentes</a>.</sub></div>
 
 ---
 
