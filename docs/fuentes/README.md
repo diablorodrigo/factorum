@@ -53,7 +53,7 @@ Usuarios (todos con la contraseña `Demo-Factorum-2026`, solo para esta instanci
 
 ### Capturas
 
-`capturas/capturas.py` entra como superadmin con una ventana de 1440 × 900 a doble densidad y recorre las pantallas en tema claro (y algunas en oscuro): Inicio, Cargar facturas (con archivos elegidos), la revisión del PDF adulterado, Comprobantes, Verificar (con el emisor apócrifo), Libro IVA Digital, Conciliación, Configuración (con y sin la guía), el buscador, la papelera, Usuarios, Resumen, Lotes y Conectar; y el celular a 390 × 844. Corta las animaciones para que cada captura salga igual y guarda cada una con 256 colores, que en una interfaz plana no se nota y pesa la tercera parte. Con `--solo inicio,revision` se rehacen algunas.
+`capturas/capturas.py` entra como superadmin con una ventana de 1440 × 900 a doble densidad y recorre las pantallas en tema claro (e Inicio también en oscuro): Inicio, Cargar facturas (con archivos elegidos), la revisión del PDF adulterado, Comprobantes, Verificar (con el emisor apócrifo), Libro IVA Digital, Conciliación, Configuración (con y sin la guía), el buscador, la papelera, Usuarios y Conectar; y el celular a 390 × 844. Corta las animaciones para que cada captura salga igual y guarda cada una con 256 colores, que en una interfaz plana no se nota y pesa la tercera parte. Con `--solo inicio,revision` se rehacen algunas.
 
 ### Video y música
 

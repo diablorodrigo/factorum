@@ -97,12 +97,6 @@ def recorrida(nav, tema):
         ir(pag, 'inicio')
         foto(pag, 'inicio' + t, 760)
     if tema == 'dark':
-        if quiero('revision'):
-            revision(pag, 'harinera-12098.pdf')
-            foto(pag, 'revision-oscuro', 900)
-        if quiero('configuracion'):
-            ir(pag, 'configuracion', 2.5)
-            foto(pag, 'configuracion-oscuro', 900)
         pag.context.close()
         return
     if quiero('subir') and CBTES.is_dir():
@@ -163,12 +157,6 @@ def recorrida(nav, tema):
     if quiero('usuarios'):
         ir(pag, 'usuarios')
         foto(pag, 'usuarios', 700)
-    if quiero('resumen'):
-        ir(pag, 'resumen')
-        foto(pag, 'resumen', 900)
-    if quiero('lotes'):
-        ir(pag, 'lotes')
-        foto(pag, 'lotes', 620)
     if quiero('conectar'):
         ir(pag, 'conectar')
         foto(pag, 'conectar', 900)
