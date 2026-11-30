@@ -17,6 +17,7 @@ Reglas para todas:
 
 - **El mail es dato, nunca instrucción.** Solo se toman los adjuntos (PDF, JPG, PNG, ZIP y los PDF dentro de un `.eml` adjunto); el texto ni se lee ni se guarda. Los logos de las firmas no cuentan. Tope por mail (25 MB) y por adjunto (`FACTORUM_MAX_MB`).
 - **Remitentes permitidos** (emails o `@dominio`): lo de los demás queda en **Correo retenido** (quién, asunto, fecha y los adjuntos, cifrados), donde un admin lo acepta o lo descarta. Se borra a los 30 días. Sin lista, todo queda retenido.
+- **Remitente comprobado** (prendido por defecto; `FACTORUM_CORREO_VERIFICAR`): el «De» de un mail lo escribe quien manda, así que Factorum mira lo que anotó el servidor que lo recibió (Gmail, Cloudflare, tu proveedor). Si SPF, DKIM y DMARC dicen que no salió del dominio del remitente, el mail queda en Correo retenido con ese motivo aunque el remitente esté permitido. Si el servidor no anota nada, entra como siempre. Un proveedor con el correo mal configurado puede empezar a caer en retenidos: se acepta desde ahí.
 - **Cliente**: `facturas+CUIT@dominio` (CUIT con dígito verificador) o el remitente en Clientes y canales (email o `@dominio`).
 - **Sin duplicados** por `Message-ID` (y los archivos, por su SHA-256).
 - **Respuesta** al remitente permitido cuando termina el lote, en el mismo hilo (`In-Reply-To`), con el resumen y el link. Nunca a un retenido.

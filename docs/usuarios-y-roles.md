@@ -12,7 +12,7 @@ Los cuatro roles, el alcance por cliente, las contraseñas y las claves de API; 
 | `superadmin` | Todo, incluida la configuración, los otros superadmin y vaciar la papelera |
 
 - **Alcance por cliente.** A cada persona y a cada clave se le pueden asignar CUITs de cliente: solo ve y carga lo de esos clientes (en la pantalla, la API y MCP). Vacío = todos.
-- **Contraseñas** con argon2id, de 10 caracteres o más. Al crear a alguien o restablecerle la contraseña, Factorum genera una temporal que se muestra una sola vez y que obliga a cambiarla al entrar. Después de cinco intentos fallidos hay que esperar, cada vez más. Entre admins no se restablece la contraseña: lo hace un superadmin o va el link por mail.
+- **Contraseñas** con argon2id, de 10 caracteres o más. Al crear a alguien o restablecerle la contraseña, Factorum genera una temporal que se muestra una sola vez, obliga a cambiarla al entrar y vence a los 7 días si no se usó. Después de cinco intentos fallidos hay que esperar, cada vez más; fallar a propósito con el email de otra persona no la deja afuera desde los lugares por los que ya entró bien. Entre admins no se restablece la contraseña: lo hace un superadmin o va el link por mail.
 - **Con correo saliente**: invitación por mail al crear a alguien (un link para elegir la contraseña, vence a las 72 horas) y «Olvidé mi contraseña» en el login (vence a los 30 minutos, contesta igual exista o no la cuenta, tiene tope por email e IP y, al usarlo, cierra las demás sesiones). Los links se guardan por su SHA-256, y una contraseña nueva anula los que quedaban.
 - **Sesión** por cookie (HttpOnly, SameSite=Lax y Secure con URL pública https o cuando el HTTPS lo pone el proxy); vence a las 12 horas sin uso y a los 30 días como máximo. La misma con email y contraseña, con Lockatus o con el pase de la suite.
 - **Claves de API** (`fct_...`) desde la pantalla, con rol, clientes, vencimiento y la marca «Puede abrir sesiones de la suite». Se muestran una sola vez; Factorum guarda solo su SHA-256. La pantalla ya no entra con una clave de API: las claves son para la API, MCP y las otras apps.
@@ -33,7 +33,7 @@ Los cuatro roles, el alcance por cliente, las contraseñas y las claves de API; 
 
 **Quién entra y con qué rol:**
 
-- Si el email ya tiene cuenta en Factorum (sin distinguir mayúsculas), entra con **su rol y sus clientes de Factorum**: lo que diga Lockatus no lo escala ni lo baja. Si está desactivada, no entra.
+- Si el email ya tiene cuenta en Factorum (sin distinguir mayúsculas), entra con **su rol y sus clientes de Factorum**: lo que diga Lockatus no lo escala ni lo baja. Si está desactivada, no entra. La primera vez que entra, la cuenta queda **atada a esa identidad de Lockatus**: si después llega otra persona con el mismo email (porque lo cambió en Lockatus o la dirección pasó a otro), no entra. En Usuarios, **Soltar Lockatus** deshace el vínculo cuando hace falta.
 - Si no tiene cuenta, se crea (origen Lockatus, sin contraseña) con el rol del claim o, si no trae uno conocido, con el **rol por defecto** (lectura, salvo que un superadmin elija otro). Admin y superadmin ven todos los clientes; **usuario y lectura nacen sin clientes**: no ven nada (Inicio les dice «Pedile a un admin que te asigne clientes») hasta que un admin se los asigna en Usuarios. Con «Crear la cuenta de quien entra por primera vez» apagado, quien no tiene cuenta no entra.
 - Un admin también puede dar de alta a alguien «para Lockatus» desde Usuarios, con su rol y sus clientes: cuando entre, ya los tiene.
 - Una cuenta de Lockatus no tiene contraseña en Factorum: no entra por el login local, no recibe «Olvidé mi contraseña» y en Usuarios no tiene «Nueva contraseña» ni invitación.
@@ -53,6 +53,7 @@ Con las dos apps conectadas, se pasa de una a la otra sin volver a loguearse (co
 
 - **De Factorum a Arcanum**: en Configuración, Arcanum, cargá la URL interna, la pública y una clave de Arcanum habilitada para la suite. Aparece el ícono de grilla arriba a la derecha con «Arcanum».
 - **De Arcanum a Factorum**: Arcanum usa `FACTORUM_TOKEN`. Puede ser una clave creada en Claves de API con «Puede abrir sesiones de la suite», o `FACTORUM_API_KEY` con `FACTORUM_API_KEY_SUITE_TOPE`. Factorum necesita su URL pública.
+- Si en el navegador ya hay abierta la sesión de otra persona, el pase no cambia de cuenta en silencio: avisa, y sirve después de cerrar sesión.
 - Una cuenta que crea el pase nace, como mucho, con los clientes de la clave, y el tope de la clave baja si le bajan el rol a su dueña. Con la sesión de un pase no se elige ni se cambia la contraseña local: la primera contraseña se elige con el link de invitación o el de «Olvidé mi contraseña».
 - La persona entra con **su** rol de Factorum si ya tiene cuenta (no se escala), topeado por el rol tope de la clave; si no tiene cuenta, se crea con el rol que trae (también topeado).
 - Si las dos apps están federadas con Lockatus, el paso ya es directo por el inicio de sesión único; el pase sigue andando igual (también con «Solo se entra con Lockatus»).
