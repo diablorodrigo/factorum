@@ -1,2 +1,11 @@
 # Los golden files del Libro IVA Digital van en ISO 8859-1 con CRLF: git no los toca.
 internal/libroiva/testdata/*.golden -text
+
+# Medios y documentos generados: binarios, sin conversión de finales de línea.
+*.sh text eol=lf
+*.png binary
+*.jpg binary
+*.gif binary
+*.mp4 binary
+*.pdf binary
+*.woff2 binary

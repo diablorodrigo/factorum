@@ -1,8 +1,15 @@
 .git
+.github
 .claude
 /data
 /dist
+/factorum
 *.db
 .env
 testdata
 node_modules
+# La documentación, sus fuentes y los medios (video, capturas, guías) no van en la imagen.
+docs
+scripts
+*.md
+!CHANGELOG.md

@@ -1,0 +1,70 @@
+# Factorum de demostración con Docker, para regenerar las capturas, la portada, las guías y el video
+# en cualquier máquina. Es la misma demo que demo.sh, pero todo en contenedores:
+#
+#   node docs/fuentes/demo/generar.js docs/fuentes/demo/comprobantes   # los comprobantes, en el host
+#   cd docs/fuentes/demo
+#   export DEMO_MASTER_KEY=$(openssl rand -hex 32)
+#   docker compose -f docker-compose.demo.yml up -d --build
+#   docker compose -f docker-compose.demo.yml run --rm sembrar
+#   docker compose -f docker-compose.demo.yml exec -T db psql -U factorum -d factorum_demo < envejecer.sql
+#
+# Queda en http://localhost:18970 (valeria@estudio.example / Demo-Factorum-2026). Para bajarla:
+#   docker compose -f docker-compose.demo.yml down -v
+#
+# Factorum corre con --dns 127.0.0.1: resuelve los nombres de los otros servicios de la demo (los
+# resuelve Docker) pero ningún nombre de internet. No está configurado con nada de afuera: el
+# Arcanum y la IA son de mentira y escuchan solo dentro de esta red.
+name: factorum-demo
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: factorum
+      POSTGRES_PASSWORD: demo
+      POSTGRES_DB: factorum_demo
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U factorum"]
+      interval: 3s
+      retries: 30
+
+  arcanum-falso:
+    image: node:22-alpine
+    working_dir: /demo
+    volumes: ["./:/demo:ro"]
+    environment: { HOST: 0.0.0.0 }
+    command: ["node", "arcanum-falso.js", "18972"]
+
+  ia-falsa:
+    image: node:22-alpine
+    working_dir: /demo
+    volumes: ["./:/demo:ro"]
+    environment: { HOST: 0.0.0.0 }
+    command: ["node", "ia-falsa.js", "18973"]
+
+  factorum:
+    build: ../../..
+    depends_on:
+      db: { condition: service_healthy }
+    dns: 127.0.0.1
+    ports: ["127.0.0.1:18970:8095"]
+    environment:
+      FACTORUM_DATABASE_URL: postgres://factorum:demo@db:5432/factorum_demo?sslmode=disable
+      FACTORUM_MASTER_KEY: ${DEMO_MASTER_KEY:?exportá DEMO_MASTER_KEY=$(openssl rand -hex 32)}
+    volumes: ["datos:/data"]
+
+  sembrar:
+    image: node:22-alpine
+    profiles: [sembrar]
+    depends_on:
+      factorum: { condition: service_healthy }
+    working_dir: /demo
+    volumes: ["./:/demo:ro", "datos:/datos:ro"]
+    environment:
+      ARCANUM_FALSO: http://arcanum-falso:18972
+      IA_FALSA: http://ia-falsa:18973
+      URL_PUBLICA: http://localhost:18970
+    command: ["node", "demo.js", "http://factorum:8095", "/datos", "/demo/comprobantes"]
+
+volumes:
+  datos:

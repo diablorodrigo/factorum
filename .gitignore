@@ -5,3 +5,8 @@
 .env
 node_modules/
 /.claude/worktrees/
+
+# Demo de la documentación: comprobantes generados, cuadros sueltos del video y cachés de Python.
+docs/fuentes/demo/comprobantes/
+docs/fuentes/video/cuadro-*.png
+__pycache__/

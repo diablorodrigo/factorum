@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Factorum, guía de uso</title>
+<link rel="stylesheet" href="guia.css">
+</head>
+<body>
+
+<section class="tapa">
+  <div class="grilla"></div>
+  <div class="contenido">
+    <div class="marca-doc"><svg viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M15 5h25l11 11v40a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="#fff" stroke="#cfd0d8" stroke-width="1.6"/>
+      <path d="M40 5v8a3 3 0 0 0 3 3h8" fill="#eef0f3" stroke="#cfd0d8" stroke-width="1.6" stroke-linejoin="round"/>
+      <rect x="18" y="12" width="15" height="3" rx="1.5" fill="#c3c6cf"/><rect x="18" y="18" width="10" height="3" rx="1.5" fill="#c3c6cf"/>
+      <rect x="18" y="26" width="27" height="27" rx="6" fill="#0b5d6b"/>
+      <rect x="25" y="32" width="4.6" height="15.5" rx="1.3" fill="#fff"/><rect x="25" y="32" width="13.5" height="4.4" rx="1.3" fill="#fff"/>
+      <rect x="25" y="38.6" width="9.5" height="4" rx="1.3" fill="#fff"/></svg></div>
+    <div class="producto">Factorum</div>
+    <h1>Guía de uso</h1>
+    <div class="bajada">El trabajo de todos los días: cargar, revisar, verificar, conciliar con ARCA y armar el Libro IVA Digital. Y lo que hay alrededor: la papelera, los roles, el buscador, los chats, MCP y la API.</div>
+    <div class="version">versión {{VERSION}}</div>
+    <div class="hermano">El hermano de Arcanum · Suite Escriba</div>
+  </div>
+  <div class="pie"><span>Diego Parras · Suite Escriba</span><span>github.com/diegoparras/factorum</span></div>
+</section>
+
+<main class="cuerpo">
+
+<h1 class="capitulo" style="break-before:auto"><span class="num">Contenido</span>En esta guía</h1>
+<ol class="indice">
+  <li><span class="n">01</span>Un recorrido<span class="d">la pantalla, el menú y lo que ve cada rol</span></li>
+  <li><span class="n">02</span>Cargar facturas<span class="d">PDFs, fotos, tickets y ZIPs</span></li>
+  <li><span class="n">03</span>Revisar<span class="d">el original al lado y el origen de cada dato</span></li>
+  <li><span class="n">04</span>Verificar<span class="d">¿es legal? sin guardar nada</span></li>
+  <li><span class="n">05</span>Comprobantes, lotes y resumen<span class="d">filtros, Excel y CSV</span></li>
+  <li><span class="n">06</span>Conciliación<span class="d">lo cargado contra Mis Comprobantes</span></li>
+  <li><span class="n">07</span>Libro IVA Digital<span class="d">compras, ventas e importaciones</span></li>
+  <li><span class="n">08</span>La papelera<span class="d">nada se borra de golpe</span></li>
+  <li><span class="n">09</span>Usuarios, roles y claves<span class="d">quién ve qué</span></li>
+  <li><span class="n">10</span>El buscador<span class="d">Ctrl+K desde cualquier pantalla</span></li>
+  <li><span class="n">11</span>Chats y correo<span class="d">Telegram, WhatsApp, webhook y mail</span></li>
+  <li><span class="n">12</span>MCP y API<span class="d">Factorum desde otros programas</span></li>
+</ol>
+
+<!-- 01 -->
+<h1 class="capitulo"><span class="num">01</span>Un recorrido</h1>
+<p class="bajada">Arriba, el buscador y tu cuenta. A la izquierda, el menú en tres grupos: Trabajo, Datos y Administración. Cada persona ve solo lo que su rol le permite, y solo los clientes que tiene asignados.</p>
+
+<figure><img src="../../media/capturas/inicio.png" alt=""><figcaption>Inicio: lo que hay para revisar, lo cargado este mes, los emisores apócrifos, los posibles adulterados, los tickets y cuánto se leyó sin IA; abajo, los últimos 14 días y los últimos lotes.</figcaption></figure>
+
+<table>
+  <thead><tr><th style="width:24%">Grupo</th><th>Pantallas</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Trabajo</strong></td><td>Inicio, Revisar, Correo retenido, Verificar y Cargar facturas.</td></tr>
+    <tr><td><strong>Datos</strong></td><td>Lotes, Comprobantes, Resumen, Conciliación, Libro IVA Digital y Papelera.</td></tr>
+    <tr><td><strong>Administración</strong></td><td>Configuración, Usuarios, Claves de API, Conectar y Auditoría.</td></tr>
+  </tbody>
+</table>
+<p>El botón con tu nombre, arriba a la derecha, abre tu menú: cambiar la contraseña, el tema claro u oscuro, las <strong>Novedades</strong> de cada versión, Acerca de y Cerrar sesión. Si Factorum está conectado con Arcanum, al lado aparece la grilla de la Suite Escriba para pasar de una app a la otra sin volver a loguearte.</p>
+
+<!-- 02 -->
+<h1 class="capitulo"><span class="num">02</span>Cargar facturas</h1>
+<p class="bajada">PDFs, fotos o un ZIP con cientos de facturas o tickets de compra. Se procesan en segundo plano: podés seguir trabajando.</p>
+
+<figure><img src="../../media/capturas/cargar.png" alt=""><figcaption>Cargar facturas: los archivos elegidos, el nombre del lote, el CUIT del cliente y qué hacer al terminar.</figcaption></figure>
+
+<ol class="pasos">
+  <li>Arrastrá los archivos a la zona o tocala para elegirlos: PDF, JPG, PNG, WEBP o ZIP (con esos archivos adentro).</li>
+  <li>Poné un <strong>nombre al lote</strong> («Compras noviembre») y el <strong>CUIT del cliente</strong> del estudio: Factorum controla el dígito verificador.</li>
+  <li><strong>Usar IA si hace falta</strong>: solo para lo que el QR, el texto y el OCR no pudieron leer. Al lado está el sello que dice si la IA es local o externa, y el link «Qué pasa con los datos».</li>
+  <li><strong>Constatar con ARCA al terminar</strong>: con Arcanum conectado, cada comprobante se constata y el emisor se busca en la base de apócrifos.</li>
+  <li><strong>Cargar</strong>. El lote aparece en <strong>Lotes</strong> con su avance.</li>
+</ol>
+
+<h2>Cómo lee</h2>
+<p>Cada paso corre solo si el anterior no completó los datos, y lo que viene del QR no lo pisa nadie.</p>
+<table>
+  <thead><tr><th style="width:22%">Paso</th><th>Qué hace</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. QR</strong></td><td>El QR de ARCA (RG 4892) trae CUIT, tipo, punto de venta, número, fecha, total y CAE. Se lee de la imagen embebida en el PDF, sin rasterizar, o de la página entera o la foto.</td></tr>
+    <tr><td><strong>2. Texto</strong></td><td>Neto, IVA por alícuota, otros tributos, razones sociales. Si el texto dice otra cosa que el QR, avisa: el PDF puede estar <strong>adulterado</strong>.</td></tr>
+    <tr><td><strong>3. OCR</strong></td><td>Para fotos y escaneos. Antes, la foto pasa a grises, se empareja la luz y se estira el contraste.</td></tr>
+    <tr><td><strong>4. IA</strong></td><td>Opcional. Solo completa campos vacíos y todo lo que aporta queda marcado para que lo revise una persona.</td></tr>
+  </tbody>
+</table>
+<div class="tip"><b>Tickets de compra</b>Factorum lee el tique y el tique factura de supermercados, estaciones de servicio, farmacias o bares, casi siempre fotos del celular. Los tiques no se constatan en ARCA (WSCDC no los cubre): se controla el CUIT y la base de apócrifos. Cada ticket lleva un rubro de gasto (supermercado, combustible, farmacia, gastronomía, transporte, servicios u otros), que sale de las palabras del comercio, de la actividad del emisor en el padrón o de una corrección tuya, que se recuerda por CUIT.</div>
+
+<!-- 03 -->
+<h1 class="capitulo"><span class="num">03</span>Revisar</h1>
+<p class="bajada">Revisar junta lo que Factorum no pudo dar por bueno solo. Abrís uno y lo tenés todo junto: el original a la izquierda, lo que encontró arriba y los datos con su origen.</p>
+
+<figure><img src="../../media/capturas/revision.png" alt=""><figcaption>Una factura con el texto adulterado: el QR dice $ 552.500 y el texto, $ 5.525.000. Cada campo muestra de dónde salió.</figcaption></figure>
+
+<h2>Los estados</h2>
+<table>
+  <thead><tr><th style="width:24%">Estado</th><th>Qué significa</th></tr></thead>
+  <tbody>
+    <tr><td><span class="estado ok">Bien</span></td><td>Todo cierra y los datos clave vienen de fuentes exactas.</td></tr>
+    <tr><td><span class="estado rev">Revisar</span></td><td>Hay avisos, o datos que salieron del OCR o de la IA.</td></tr>
+    <tr><td><span class="estado err">Con errores</span></td><td>Faltan datos clave o hay errores: sumas que no cierran, texto distinto del QR, emisor apócrifo.</td></tr>
+    <tr><td><span class="estado apr">Aprobado</span></td><td>Una persona lo revisó.</td></tr>
+  </tbody>
+</table>
+
+<h2>Corregir y aprobar</h2>
+<ul>
+  <li>Al lado de cada campo, su <strong>origen</strong>: QR, texto, OCR, IA, manual, ARCA o cálculo.</li>
+  <li>Lo que corregís queda registrado con el valor de antes, el de después, quién y cuándo.</li>
+  <li>Con el teclado: <kbd>A</kbd> aprueba y pasa al siguiente, <kbd>J</kbd> siguiente, <kbd>K</kbd> anterior, <kbd>Esc</kbd> cierra.</li>
+  <li><strong>Constatar</strong> vuelve a preguntarle a ARCA, a través de Arcanum.</li>
+  <li><strong>Es un despacho de importación</strong> lo pasa a despacho (066), con su número, la fecha de oficialización y el proveedor del exterior.</li>
+  <li>Se pueden separar los <strong>otros tributos</strong> en percepciones (IVA, Ganancias, Ingresos Brutos, municipal) e impuestos internos, y cambiar a mano el <strong>período del Libro IVA</strong>.</li>
+</ul>
+
+<!-- 04 -->
+<h1 class="capitulo"><span class="num">04</span>Verificar</h1>
+<p class="bajada">Subís el PDF o la foto y Factorum te dice si es legal. No se guarda nada.</p>
+
+<figure><img src="../../media/capturas/verificar.png" alt=""><figcaption>Una factura de un emisor que figura en la base de apócrifos: ARCA la confirma, pero no hay que computarla.</figcaption></figure>
+
+<table>
+  <thead><tr><th style="width:26%">Veredicto</th><th>Qué significa</th></tr></thead>
+  <tbody>
+    <tr><td><code>valida</code></td><td>ARCA confirma el comprobante con esos datos.</td></tr>
+    <tr><td><code>invalida</code></td><td>ARCA lo rechaza.</td></tr>
+    <tr><td><code>apocrifa</code></td><td>El emisor figura en la base de apócrifos.</td></tr>
+    <tr><td><code>tique_controlado</code></td><td>Un ticket de controlador fiscal: el CUIT es válido y el emisor no es apócrifo.</td></tr>
+    <tr><td><code>con_errores</code></td><td>Hay errores locales, aunque ARCA lo confirme.</td></tr>
+    <tr><td><code>no_verificable</code></td><td>No hay Arcanum, faltan datos o ARCA no respondió.</td></tr>
+  </tbody>
+</table>
+<p>El <strong>CUIT consultante</strong> es opcional: el de un cliente con certificado en Arcanum. Si no va, se usa el de la configuración.</p>
+
+<!-- 05 -->
+<h1 class="capitulo"><span class="num">05</span>Comprobantes, lotes y resumen</h1>
+<p class="bajada">Todo lo cargado, con su estado, su rubro y lo que encontró Factorum.</p>
+
+<figure><img src="../../media/capturas/comprobantes.png" alt=""><figcaption>Comprobantes: facturas, tickets y despachos, con filtros por estado, clase, rubro, razón social, CUIT, fechas y lote.</figcaption></figure>
+
+<ul>
+  <li><strong>Comprobantes</strong>: los filtros se combinan; <strong>Excel</strong> y <strong>CSV</strong> bajan lo filtrado. Marcando casillas, «Borrar (N)» los manda a la papelera.</li>
+  <li><strong>Lotes</strong>: cada carga (web, chat, mail, MCP o Arcanum) es un lote. Si cargaste algo al cliente equivocado, <strong>Cambiar cliente</strong> pasa el lote entero al CUIT correcto; lo ya constatado con el CUIT viejo se vuelve a constatar.</li>
+  <li><strong>Resumen</strong>: por alícuota y por rubro, con los mismos filtros. Las notas de crédito restan y lo que está en moneda extranjera no se suma.</li>
+</ul>
+
+<!-- 06 -->
+<h1 class="capitulo"><span class="num">06</span>Conciliación</h1>
+<p class="bajada">Lo que el cliente te mandó contra lo que ARCA dice que recibió. Factorum le pide a Arcanum los recibidos de Mis Comprobantes y los cruza con lo cargado.</p>
+
+<figure><img src="../../media/capturas/conciliacion.png" alt=""><figcaption>La conciliación de un mes: 13 coinciden, 2 con diferencias, 3 falta cargar y 2 no figuran en ARCA.</figcaption></figure>
+
+<ol class="pasos">
+  <li>Elegí el <strong>cliente</strong> y el <strong>período</strong>: mes pasado, este mes, últimos 3 meses o las fechas que quieras.</li>
+  <li><strong>Conciliar</strong>. Arriba ves cuándo sincronizó Arcanum por última vez y qué fechas tiene bajadas, con un aviso si el período no está completo.</li>
+</ol>
+<table>
+  <thead><tr><th style="width:24%">Grupo</th><th>Qué es</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Coinciden</strong></td><td>Mismo emisor, tipo, punto de venta, número, fecha y total (y neto e IVA en las A cuando ARCA los trae), con un centavo de tolerancia.</td></tr>
+    <tr><td><strong>Con diferencias</strong></td><td>Dice qué no cierra y cuánto. «Casi igual» sugiere un error de lectura: mismo emisor y número con otro punto de venta o tipo.</td></tr>
+    <tr><td><strong>Falta cargar</strong></td><td>Está en ARCA y no en Factorum. Copiás la lista o bajás un Excel para pedírsela al cliente.</td></tr>
+    <tr><td><strong>No figura en ARCA</strong></td><td>Separa las causas legítimas (tiques, exterior, otro receptor, período no bajado, notas) del resto, que conviene constatar. Lo apócrifo, en rojo.</td></tr>
+  </tbody>
+</table>
+<p>Hace falta Arcanum 2.3.0 o superior con Mis Comprobantes sincronizado para ese CUIT, y que la clave de Arcanum incluya al cliente. Desde acá, <strong>Exportar al Libro IVA</strong> lleva al mismo cliente y mes.</p>
+
+<!-- 07 -->
+<h1 class="capitulo"><span class="num">07</span>Libro IVA Digital</h1>
+<p class="bajada">Las compras, las ventas y las importaciones de un cliente en un mes, listas para «Importar archivos» en el Libro IVA Digital de ARCA, con el diseño de registro oficial.</p>
+
+<figure><img src="../../media/capturas/libro-iva.png" alt=""><figcaption>Compras de noviembre: el período abierto, el resumen y una factura de octubre que llegó después de presentar.</figcaption></figure>
+
+<ul>
+  <li><strong>Compras</strong>: lo que cargaste. A y M con un registro por alícuota; B, C y tiques sin crédito fiscal; moneda extranjera con su cotización; las percepciones que separaste, en su campo.</li>
+  <li><strong>Ventas</strong>: los emitidos de Mis Comprobantes que baja Arcanum (2.4.0 o superior), con el comprador. Avisa si Arcanum no bajó todo el mes.</li>
+  <li><strong>Importaciones</strong>: los despachos (066), con su número y la fecha de oficialización.</li>
+  <li><strong>Antes de bajar, los problemas</strong>: lo que no puede ir, lo que no deberías computar y lo que conviene mirar, cada uno con <strong>Abrir</strong> para corregirlo en Revisar.</li>
+  <li><strong>Bajar el ZIP deja el mes presentado</strong>: quién, cuándo y la huella de cada archivo. Si algo cambia después, la pantalla lo avisa. Lo que llega con fecha de un mes presentado va al primer mes abierto («Entraron de meses anteriores»).</li>
+</ul>
+<div class="nota"><b>Lo que Factorum no decide por vos</b>Hasta cuándo se puede computar el crédito fiscal de una factura atrasada: la Ley de IVA habla del período en que se facturó y no hay un plazo explícito en una norma de ARCA. Consultalo con tu contador si es muy vieja.</div>
+
+<!-- 08 -->
+<h1 class="capitulo"><span class="num">08</span>La papelera</h1>
+<p class="bajada">¿Cargaste un lote al cliente equivocado o subiste lo que no era? Nada se borra de golpe.</p>
+
+<figure><img src="../../media/capturas/papelera.png" alt=""><figcaption>Un lote borrado, con quién lo borró, cuándo y cuántos días faltan para que se borre para siempre.</figcaption></figure>
+
+<ul>
+  <li><strong>Un lote entero</strong> (admin o superadmin): «Borrar» en Lotes; para confirmar hay que escribir su nombre.</li>
+  <li><strong>Comprobantes sueltos</strong> (usuario o más): las casillas en Comprobantes, o «Borrar» en la revisión.</li>
+  <li><strong>Restaurar</strong> lo deja tal cual estaba, con sus estados, correcciones y constatación.</li>
+  <li>Mientras está en la papelera no aparece en ningún lado: ni en Comprobantes, ni en Revisar, ni en las exportaciones, ni en MCP.</li>
+  <li><strong>Para siempre</strong>: a los 30 días (de 1 a 365, en Configuración), con sus archivos. Un superadmin puede vaciar la papelera o borrar algo ya, escribiendo «borrar».</li>
+</ul>
+
+<!-- 09 -->
+<h1 class="capitulo"><span class="num">09</span>Usuarios, roles y claves</h1>
+<p class="bajada">Quién entra a Factorum, con qué rol y a qué clientes.</p>
+
+<figure><img src="../../media/capturas/usuarios.png" alt=""><figcaption>Las cuatro personas de la demostración, una de cada rol, con sus clientes.</figcaption></figure>
+
+<table>
+  <thead><tr><th style="width:18%">Rol</th><th>Puede</th></tr></thead>
+  <tbody>
+    <tr><td><code>lectura</code></td><td>Mirar: listados, resumen, exportar y verificar sin guardar.</td></tr>
+    <tr><td><code>usuario</code></td><td>Además cargar, revisar, corregir, constatar y aprobar; borrar comprobantes, cambiar el cliente de un lote y restaurar de la papelera.</td></tr>
+    <tr><td><code>admin</code></td><td>Además borrar lotes enteros, personas (hasta admin), claves de API, los clientes de los canales y la auditoría.</td></tr>
+    <tr><td><code>superadmin</code></td><td>Todo, incluida la configuración, los otros superadmin y vaciar la papelera.</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li><strong>Alcance por cliente</strong>: a cada persona y a cada clave se le asignan CUITs de cliente, y solo ve y carga lo de esos clientes. Vacío, todos.</li>
+  <li><strong>Contraseñas</strong> de 10 caracteres o más. Al crear a alguien, con correo saliente le llega una invitación; si no, Factorum muestra una contraseña temporal una sola vez, que obliga a cambiarla al entrar.</li>
+  <li><strong>Claves de API</strong> (<code>fct_...</code>) con rol, clientes, vencimiento y la marca «Puede abrir sesiones de la suite». Se muestran una sola vez.</li>
+  <li><strong>Auditoría</strong> (admin): entradas, salidas, personas, claves, configuración (qué cambió, nunca el valor), correcciones, aprobaciones, exportaciones y pases de la suite.</li>
+</ul>
+
+<!-- 10 -->
+<h1 class="capitulo"><span class="num">10</span>El buscador</h1>
+<p class="bajada">Arriba, en el centro de todas las pantallas. Tocalo o apretá <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>Cmd</kbd>+<kbd>K</kbd> en Mac). En el celular, la lupa.</p>
+
+<figure><img src="../../media/capturas/buscador.png" alt=""><figcaption>Buscando un proveedor: sus comprobantes y el proveedor con cuántos tiene.</figcaption></figure>
+<ul>
+  <li>Busca a la vez <strong>comprobantes</strong> (por número, como 0003-00045678 o solo 45678; por CUIT; por razón social o por importe), <strong>proveedores</strong>, <strong>lotes</strong>, <strong>ajustes</strong> de la configuración y <strong>acciones</strong> (Cargar facturas, Libro IVA Digital, Nueva persona...).</li>
+  <li>Con el teclado: flechas, <kbd>Enter</kbd> para abrir y <kbd>Esc</kbd> para cerrar. Un ajuste te lleva a su sección con el campo resaltado.</li>
+  <li>Cada uno ve solo lo suyo: lo de sus clientes, nada de la papelera, y los ajustes solo quien configura.</li>
+</ul>
+
+<!-- 11 -->
+<h1 class="capitulo"><span class="num">11</span>Chats y correo</h1>
+<p class="bajada">Mandás el PDF o la foto por chat o por mail y Factorum contesta cuando termina el lote.</p>
+
+<pre><code>Listo: 3 comprobante(s). 2 bien, 1 para revisar, 0 con errores.
+
+- Factura A 00002-00001543, DISTRIBUIDORA EJEMPLO S.R.L., $ 121.000,00: bien
+- Factura B 00003-00020077, DISTRIBUIDORA EJEMPLO S.R.L., $ 60.500,00: revisar (...)</code></pre>
+
+<ul>
+  <li>Con el texto <strong>«verificar»</strong> junto a la factura, contesta en el momento si es legal. <strong>«estado»</strong> cuenta cómo va lo último que mandaste.</li>
+  <li>Solo responde a remitentes habilitados. Qué cliente es cada remitente se carga en Configuración, <strong>Clientes y canales</strong>.</li>
+  <li><strong>Telegram</strong> usa la Bot API oficial. <strong>WhatsApp</strong> se vincula como dispositivo desde Configuración, con el QR o un código; no es oficial y el número se puede bloquear. El <strong>webhook</strong> sirve para un bot que ya tengas (Evolution API, n8n).</li>
+  <li><strong>Por mail</strong>, solo se toman los adjuntos. Lo de remitentes que no están permitidos queda en <strong>Correo retenido</strong>, donde un admin lo acepta o lo descarta.</li>
+</ul>
+
+<!-- 12 -->
+<h1 class="capitulo"><span class="num">12</span>MCP y API</h1>
+<p class="bajada">Factorum no necesita un LLM, pero se le puede conectar uno. Y todo lo que hace la pantalla se puede hacer desde otro programa.</p>
+
+<figure><img src="../../media/capturas/conectar.png" alt=""><figcaption>Conectar: los bloques listos para Claude Code y Claude Desktop, y cómo usar la API.</figcaption></figure>
+
+<h2>MCP</h2>
+<p><code>POST /mcp</code> (Streamable HTTP), con una clave de API: cada clave ve solo sus clientes. Para un asistente, conviene una clave de rol lectura.</p>
+<table>
+  <thead><tr><th style="width:34%">Herramienta</th><th>Qué hace</th></tr></thead>
+  <tbody>
+    <tr><td><code>verificar_factura</code></td><td>Veredicto de legalidad, sin guardar nada.</td></tr>
+    <tr><td><code>procesar_factura</code></td><td>Carga y procesa una factura (rol usuario o más).</td></tr>
+    <tr><td><code>buscar_comprobantes</code> · <code>comprobante</code></td><td>Busca entre lo cargado; un comprobante con todos sus datos.</td></tr>
+    <tr><td><code>pendientes_revision</code> · <code>estado_lote</code></td><td>Lo que tiene que mirar una persona; el progreso de un lote.</td></tr>
+    <tr><td><code>resumen</code></td><td>Totales por alícuota.</td></tr>
+    <tr><td><code>conciliar</code></td><td>Lo cargado de un cliente contra lo que ARCA dice que recibió.</td></tr>
+    <tr><td><code>libro_iva_resumen</code></td><td>El resumen y los problemas del Libro IVA Digital de un mes (rol usuario o más).</td></tr>
+  </tbody>
+</table>
+
+<h2>API REST</h2>
+<p>Con una clave de API en <code>X-API-Key</code> o <code>Authorization: Bearer</code>. Lo principal:</p>
+<table>
+  <thead><tr><th style="width:42%">Endpoint</th><th>Qué hace</th></tr></thead>
+  <tbody>
+    <tr><td><code>POST /api/verificar</code></td><td>¿Es legal? Sin guardar, salvo que se pida.</td></tr>
+    <tr><td><code>POST /api/lotes</code> · <code>GET /api/lotes/{id}</code></td><td>Cargar un lote y seguir su avance.</td></tr>
+    <tr><td><code>GET /api/comprobantes</code> · <code>/{id}</code></td><td>Listar con filtros; un comprobante con sus correcciones.</td></tr>
+    <tr><td><code>GET /api/export.xlsx</code> · <code>.csv</code></td><td>Exportar lo filtrado.</td></tr>
+    <tr><td><code>GET /api/resumen</code></td><td>Totales por alícuota y por rubro.</td></tr>
+    <tr><td><code>GET /api/conciliacion</code></td><td>La conciliación de un cliente y un período.</td></tr>
+    <tr><td><code>GET /api/libro-iva</code> · <code>/archivos.zip</code></td><td>El Libro IVA Digital de un mes y su ZIP.</td></tr>
+    <tr><td><code>GET /api/buscar?q=</code></td><td>El buscador.</td></tr>
+  </tbody>
+</table>
+<p>La referencia completa está en <code>docs/API.md</code>.</p>
+
+<div class="contratapa">
+  <svg class="marca" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0b5d6b"/><rect x="20" y="13" width="8.5" height="38" rx="2.4" fill="#fff"/><rect x="20" y="13" width="26" height="8.2" rx="2.4" fill="#fff"/><rect x="20" y="27.6" width="18" height="7.6" rx="2.4" fill="#fff"/></svg>
+  <h2>Factorum</h2>
+  <p>Lector self-hosted de facturas y tickets de ARCA.<br>Open source, licencia Apache-2.0. El hermano de Arcanum, parte de la Suite Escriba.</p>
+  <p style="margin-top:6mm"><code>github.com/diegoparras/factorum</code></p>
+  <p style="margin-top:10mm;font-size:8.5pt">Factorum es un proyecto independiente, sin relación con ARCA. Las capturas usan datos ficticios.</p>
+</div>
+</main>
+</body>
+</html>

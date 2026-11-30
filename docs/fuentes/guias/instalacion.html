@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Factorum, guía de instalación</title>
+<link rel="stylesheet" href="guia.css">
+</head>
+<body>
+
+<section class="tapa">
+  <div class="grilla"></div>
+  <div class="contenido">
+    <div class="marca-doc"><svg viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M15 5h25l11 11v40a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="#fff" stroke="#cfd0d8" stroke-width="1.6"/>
+      <path d="M40 5v8a3 3 0 0 0 3 3h8" fill="#eef0f3" stroke="#cfd0d8" stroke-width="1.6" stroke-linejoin="round"/>
+      <rect x="18" y="12" width="15" height="3" rx="1.5" fill="#c3c6cf"/><rect x="18" y="18" width="10" height="3" rx="1.5" fill="#c3c6cf"/>
+      <rect x="18" y="26" width="27" height="27" rx="6" fill="#0b5d6b"/>
+      <rect x="25" y="32" width="4.6" height="15.5" rx="1.3" fill="#fff"/><rect x="25" y="32" width="13.5" height="4.4" rx="1.3" fill="#fff"/>
+      <rect x="25" y="38.6" width="9.5" height="4" rx="1.3" fill="#fff"/></svg></div>
+    <div class="producto">Factorum</div>
+    <h1>Guía de instalación</h1>
+    <div class="bajada">Del servidor vacío a la primera factura leída y constatada: secretos, Docker o EasyPanel, el primer superadmin, Arcanum, Lockatus, correo, IA, R2 y copias de seguridad.</div>
+    <div class="version">versión {{VERSION}}</div>
+    <div class="hermano">El hermano de Arcanum · Suite Escriba</div>
+  </div>
+  <div class="pie"><span>Diego Parras · Suite Escriba</span><span>github.com/diegoparras/factorum</span></div>
+</section>
+
+<main class="cuerpo">
+
+<h1 class="capitulo" style="break-before:auto"><span class="num">Contenido</span>En esta guía</h1>
+<ol class="indice">
+  <li><span class="n">01</span>Antes de empezar<span class="d">qué es Factorum y qué vas a necesitar</span></li>
+  <li><span class="n">02</span>Los secretos<span class="d">la master key y la base</span></li>
+  <li><span class="n">03</span>Instalación con Docker Compose<span class="d">servidor propio, Coolify, Dokploy, Portainer</span></li>
+  <li><span class="n">04</span>Instalación en EasyPanel<span class="d">dos servicios, paso a paso</span></li>
+  <li><span class="n">05</span>Primer arranque<span class="d">el código de un solo uso y el primer superadmin</span></li>
+  <li><span class="n">06</span>La Configuración<span class="d">todo lo demás, desde la pantalla</span></li>
+  <li><span class="n">07</span>PostgreSQL<span class="d">la base, por dentro y por fuera del compose</span></li>
+  <li><span class="n">08</span>Arcanum<span class="d">constatación, apócrifos, padrón y el pase de la suite</span></li>
+  <li><span class="n">09</span>Lockatus<span class="d">una sola cuenta para toda la suite</span></li>
+  <li><span class="n">10</span>Correo entrante y saliente<span class="d">las facturas por mail y las respuestas</span></li>
+  <li><span class="n">11</span>IA, opcional<span class="d">local o externa, y qué pasa con los datos</span></li>
+  <li><span class="n">12</span>R2 y copias de seguridad<span class="d">dónde quedan los archivos y cómo volver atrás</span></li>
+  <li><span class="n">13</span>Actualizar y solución de problemas<span class="d">lo más común y cómo salir</span></li>
+</ol>
+
+<!-- 01 -->
+<h1 class="capitulo"><span class="num">01</span>Antes de empezar</h1>
+<p class="bajada">Factorum corre en tu servidor y lee las facturas y los tickets que recibe el estudio: los controla como un contador, los constata con ARCA a través de Arcanum y arma el Libro IVA Digital.</p>
+
+<h2>Qué resuelve</h2>
+<p>Las facturas de compra de cada cliente llegan como llegan: PDFs, fotos, ZIPs, mails reenviados. Factorum saca de cada una fecha, tipo, número, CUIT, razón social, neto, IVA por alícuota, otros tributos y total. Primero lee el <strong>QR de ARCA</strong> (el dato oficial), después el <strong>texto del PDF</strong> y, solo si hace falta, el <strong>OCR</strong>. La IA es opcional y es el último recurso. Cada dato guarda de dónde salió y una persona aprueba.</p>
+
+<div class="diagrama">
+<svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" font-family="Inter" font-size="12">
+  <defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0b5d6b"/></marker></defs>
+  <rect x="6" y="56" width="150" height="98" rx="10" fill="#fff" stroke="#bfdde2"/>
+  <text x="81" y="86" text-anchor="middle" font-weight="700" font-size="14" fill="#101828">Lo que llega</text>
+  <text x="81" y="106" text-anchor="middle" fill="#56686d">web · ZIP · mail</text>
+  <text x="81" y="122" text-anchor="middle" fill="#56686d">Telegram · WhatsApp</text>
+  <text x="81" y="138" text-anchor="middle" fill="#56686d">API · MCP</text>
+  <line x1="160" y1="105" x2="226" y2="105" stroke="#0b5d6b" stroke-width="2" marker-end="url(#f)"/>
+  <rect x="230" y="30" width="180" height="150" rx="12" fill="#0b5d6b"/>
+  <text x="320" y="64" text-anchor="middle" font-weight="800" font-size="17" fill="#fff">Factorum</text>
+  <text x="320" y="88" text-anchor="middle" fill="#d6edf0" font-size="10.5">1. QR de ARCA</text>
+  <text x="320" y="104" text-anchor="middle" fill="#d6edf0" font-size="10.5">2. texto del PDF</text>
+  <text x="320" y="120" text-anchor="middle" fill="#d6edf0" font-size="10.5">3. OCR · 4. IA (opcional)</text>
+  <text x="320" y="144" text-anchor="middle" fill="#d6edf0" font-size="10.5">controles de contador</text>
+  <line x1="414" y1="105" x2="480" y2="105" stroke="#0b5d6b" stroke-width="2" marker-end="url(#f)"/>
+  <text x="447" y="96" text-anchor="middle" fill="#56686d" font-size="10">REST</text>
+  <rect x="484" y="56" width="150" height="98" rx="10" fill="#27408b"/>
+  <text x="559" y="92" text-anchor="middle" font-weight="700" font-size="14" fill="#fff">Arcanum</text>
+  <text x="559" y="112" text-anchor="middle" fill="#dbe4fb" font-size="10.5">WSCDC · apócrifos</text>
+  <text x="559" y="128" text-anchor="middle" fill="#dbe4fb" font-size="10.5">padrón · Mis Comprobantes</text>
+  <rect x="236" y="192" width="168" height="24" rx="6" fill="#e6f0f2" stroke="#bfdde2"/>
+  <text x="320" y="208" text-anchor="middle" fill="#08434d" font-size="10.5">PostgreSQL · archivos cifrados</text>
+  <line x1="320" y1="180" x2="320" y2="192" stroke="#0b5d6b" stroke-width="1.5"/>
+</svg>
+</div>
+
+<h2>Qué vas a necesitar</h2>
+<div class="tarjetas">
+  <div class="tarjeta"><h4>Un servidor con Docker</h4><p>Linux, amd64 o arm64. Cada núcleo lee un documento en paralelo: más núcleos, lotes más rápidos. Una IA local sin GPU es lenta, y es opcional.</p></div>
+  <div class="tarjeta"><h4>Un dominio con HTTPS</h4><p>Para entrar desde afuera. Factorum no termina TLS: va detrás de un proxy (el de tu panel, Caddy, Traefik o nginx).</p></div>
+  <div class="tarjeta"><h4>PostgreSQL</h4><p>El compose del repo trae el suyo (Postgres 17). También sirve uno que ya tengas.</p></div>
+  <div class="tarjeta"><h4>Arcanum, si querés constatar</h4><p>Para WSCDC, apócrifos, padrón, la conciliación y el libro de ventas. Sin Arcanum, Factorum lee y controla igual.</p></div>
+</div>
+
+<div class="nota"><b>Lo único obligatorio</b>La base de datos y la master key. Todo lo demás (Arcanum, Lockatus, correo, canales, IA, R2, copias) se configura después desde la pantalla, sin reiniciar.</div>
+
+<!-- 02 -->
+<h1 class="capitulo"><span class="num">02</span>Los secretos</h1>
+<p class="bajada">Dos valores protegen la instalación. Generalos antes de empezar y guardalos en un gestor de contraseñas.</p>
+
+<pre><code><span class="c"># La contraseña de la base (la usa el compose del repo)</span>
+openssl rand -hex 16
+<span class="c"># La master key: 64 caracteres hexadecimales</span>
+openssl rand -hex 32</code></pre>
+
+<table>
+  <thead><tr><th style="width:32%">Variable</th><th>Para qué</th></tr></thead>
+  <tbody>
+    <tr><td><code>FACTORUM_MASTER_KEY</code></td><td>Cifra con AES-256-GCM los archivos de las facturas, las copias de la base y la configuración secreta (claves de Arcanum, R2, la IA, Telegram, IMAP, SMTP...). Sin ella Factorum no arranca.</td></tr>
+    <tr><td><code>FACTORUM_DB_PASSWORD</code></td><td>La contraseña del Postgres del compose del repo, que arma con ella <code>FACTORUM_DATABASE_URL</code>.</td></tr>
+    <tr><td><code>FACTORUM_DATABASE_URL</code></td><td>La conexión a Postgres. En el compose del repo se arma sola; en EasyPanel o con un Postgres propio, la cargás vos.</td></tr>
+  </tbody>
+</table>
+
+<div class="peligro"><b>Guardá la master key fuera del servidor</b>Sin ella no se abre ningún archivo ni ninguna copia de seguridad: si se pierde el servidor y la clave estaba solo ahí, las copias no sirven. Y no la cambies una vez que hay datos.</div>
+
+<!-- 03 -->
+<h1 class="capitulo"><span class="num">03</span>Instalación con Docker Compose</h1>
+<p class="bajada">La forma más directa: un servidor propio, o cualquier panel que entienda un compose (Coolify, Dokploy, Portainer).</p>
+
+<ol class="pasos">
+  <li>Bajá el repositorio y prepará el <code>.env</code>:
+<pre><code>git clone https://github.com/diegoparras/factorum
+cd factorum
+cp .env.example .env</code></pre></li>
+  <li>En el <code>.env</code>, completá <code>FACTORUM_DB_PASSWORD</code> y <code>FACTORUM_MASTER_KEY</code> con los valores del capítulo anterior. El resto del archivo está comentado: cada variable que actives <strong>gana</strong> sobre la pantalla.</li>
+  <li>Levantá Factorum y su Postgres:
+<pre><code>docker compose up -d</code></pre></li>
+  <li>Poné tu proxy con HTTPS delante del puerto <code>8095</code> y apuntá el dominio.</li>
+</ol>
+
+<p>El compose usa la imagen <code>ghcr.io/diegoparras/factorum:latest</code> (o la arma con el <code>Dockerfile</code> del repo), con un volumen en <code>/data</code> para los archivos y las copias, y un healthcheck propio (<code>factorum salud</code>). La imagen trae poppler (PDF), Tesseract con español (OCR) y zbar (QR de respaldo), y corre sin root.</p>
+
+<h3>Con una IA local</h3>
+<p>El perfil <code>ia</code> suma Ollama al compose. Es opcional: sin IA, Factorum lee con el QR, el texto y el OCR.</p>
+<pre><code>docker compose --profile ia up -d
+docker compose exec ollama ollama pull qwen3-vl:4b-instruct</code></pre>
+<p>Después, en Configuración, IA (visión), elegís «Ollama (en tu servidor)» y el modelo de la lista. Con GPU NVIDIA, el compose trae comentada la línea para habilitarla.</p>
+
+<!-- 04 -->
+<h1 class="capitulo"><span class="num">04</span>Instalación en EasyPanel</h1>
+<p class="bajada">El modo compose de EasyPanel funciona, pero armar dos servicios a mano es igual de simple y más estable.</p>
+
+<h2>1. El servicio Postgres</h2>
+<ol class="pasos">
+  <li>En tu proyecto: <strong>+ Service → Postgres</strong>.</li>
+  <li>Anotá el usuario, la contraseña, la base y el nombre interno del servicio (por ejemplo, <code>factorum-db</code>).</li>
+</ol>
+
+<h2>2. El servicio Factorum</h2>
+<ol class="pasos">
+  <li><strong>+ Service → App</strong>. En <strong>Source</strong>, la imagen <code>ghcr.io/diegoparras/factorum:latest</code>.</li>
+  <li>En <strong>Environment</strong>, lo mínimo:
+<pre><code>FACTORUM_DATABASE_URL=postgres://USUARIO:PASSWORD@factorum-db:5432/BASE?sslmode=disable
+FACTORUM_MASTER_KEY=&lt;los 64 caracteres de openssl rand -hex 32&gt;</code></pre></li>
+  <li>En <strong>Volumes</strong>, un volumen montado en <code>/data</code>.</li>
+  <li>En <strong>Domains</strong>, el puerto <code>8095</code> con tu dominio y HTTPS.</li>
+  <li><strong>Deploy</strong>.</li>
+</ol>
+
+<div class="tip"><b>Variables que ganan</b>Todo lo que pongas en Environment queda fijo: en la pantalla de Configuración el campo aparece con el candado «Fijado por el servidor» y el nombre de la variable. Si preferís manejarlo desde la pantalla, no lo pongas acá.</div>
+
+<!-- 05 -->
+<h1 class="capitulo"><span class="num">05</span>Primer arranque</h1>
+<p class="bajada">Sin usuarios, Factorum genera un código de un solo uso para crear el primer superadmin. Nadie puede entrar sin ese código.</p>
+
+<ol class="pasos">
+  <li>Buscá el código en el log o pedíselo a Factorum:
+<pre><code>docker compose logs factorum | grep codigo_arranque
+<span class="c"># o, en el contenedor (en EasyPanel, pestaña Consola):</span>
+factorum salud</code></pre></li>
+  <li>Entrá a Factorum (<code>http://localhost:8095</code> o tu dominio). La pantalla dice <strong>«Crear el primer superadmin»</strong>.</li>
+  <li>Cargá el código, tu nombre, tu email y una contraseña de 10 caracteres o más.</li>
+  <li>Listo: entrás como superadmin. Desde <strong>Usuarios</strong> sumás a las demás personas.</li>
+</ol>
+
+<div class="nota"><b>El código vence</b>Vale hasta que se crea el primer superadmin. Si reiniciás antes, se genera otro (y <code>factorum salud</code> muestra el nuevo).</div>
+
+<figure><img src="../../media/capturas/inicio.png" alt=""><figcaption>Inicio, una vez que hay comprobantes cargados: lo que hay para revisar, los apócrifos, los posibles adulterados y los últimos lotes.</figcaption></figure>
+
+<!-- 06 -->
+<h1 class="capitulo"><span class="num">06</span>La Configuración</h1>
+<p class="bajada">Todo lo que no es la base ni la master key se configura en <strong>Configuración</strong> (superadmin), y se aplica sin reiniciar.</p>
+
+<ul>
+  <li><strong>Arriba</strong>, cuántas secciones están listas («11 de 14») y el filtro <strong>Todo / Pendientes</strong>.</li>
+  <li><strong>A la izquierda</strong>, el índice por grupos (Instalación, Suite Escriba, Correo, Canales, Inteligencia, Datos) con el estado de cada sección: <strong>lista</strong>, <strong>falta configurar</strong> (con el motivo) o <strong>apagada</strong>, porque es opcional.</li>
+  <li><strong>Cada sección</strong> tiene <strong>Probar</strong> (con el último resultado y cuándo fue) y una <strong>Guía</strong> con el paso a paso, que se abre al costado.</li>
+  <li><strong>Un solo guardado</strong>: la barra de abajo junta los cambios de todas las secciones y los guarda juntos (también con Ctrl+S). Si algo está mal, marca el campo y no guarda nada. Si te vas con cambios sin guardar, avisa.</li>
+</ul>
+
+<figure><img src="../../media/capturas/configuracion.png" alt=""><figcaption>Configuración: el progreso arriba, el índice con el estado de cada sección y cada sección con su Guía y su Probar.</figcaption></figure>
+<figure><img src="../../media/capturas/configuracion-guia.png" alt=""><figcaption>La Guía de la sección Arcanum, al costado.</figcaption></figure>
+
+<h2>Lo primero: General</h2>
+<p>El <strong>nombre de la instalación</strong> (aparece arriba, al lado del logo) y la <strong>URL pública</strong>, la que ves en el navegador. La URL pública hace falta para las cookies seguras (con <code>https://</code>), para Lockatus y para el pase de la suite. Ahí también elegís qué viene marcado al cargar: usar la IA si hace falta y constatar con ARCA al terminar cada lote.</p>
+
+<!-- 07 -->
+<h1 class="capitulo"><span class="num">07</span>PostgreSQL</h1>
+<p class="bajada">Factorum guarda en Postgres los lotes, los comprobantes, las correcciones, los usuarios, la configuración y la cola de trabajo.</p>
+
+<ul>
+  <li><strong>El esquema se crea y se actualiza solo</strong> al arrancar. No hay que correr migraciones a mano.</li>
+  <li><strong>La cola de trabajos</strong> también vive en Postgres (River): si el servidor se reinicia, lo que quedó a medio procesar sigue cuando vuelve.</li>
+  <li><strong>Un Postgres propio</strong>: creá la base y un usuario, y pasá la conexión en <code>FACTORUM_DATABASE_URL</code> (por ejemplo, <code>postgres://factorum:CLAVE@db.interna:5432/factorum?sslmode=disable</code>).</li>
+  <li><strong>No expongas el puerto</strong> de Postgres a internet. El compose del repo no lo publica.</li>
+  <li><strong>Copias</strong>: Factorum hace las suyas, lógicas, portables y cifradas (capítulo 12). No dependen de la versión de <code>pg_dump</code> ni de Postgres.</li>
+</ul>
+
+<!-- 08 -->
+<h1 class="capitulo"><span class="num">08</span>Arcanum</h1>
+<p class="bajada">Arcanum es el hermano de Factorum: habla con ARCA. Factorum le pide que constate cada comprobante, que busque al emisor en la base de apócrifos, el padrón (para el rubro) y Mis Comprobantes (para conciliar y para el libro de ventas).</p>
+
+<h2>1. En Arcanum: una clave para Factorum</h2>
+<ol class="pasos">
+  <li>En Arcanum, <strong>Usuarios → Claves de API → Nueva</strong>.</li>
+  <li><strong>Rol <code>lectura</code></strong>: alcanza para constatar, para el padrón y para Mis Comprobantes, y no puede emitir nada aunque se filtre.</li>
+  <li><strong>CUITs permitidos</strong>: los que constatan (con certificado y WSCDC) y los clientes que vas a conciliar.</li>
+  <li>Si querés abrir Arcanum desde Factorum sin volver a loguearte, marcá <strong>Puede abrir sesiones de la suite</strong>.</li>
+</ol>
+<div class="peligro"><b>Nunca la clave maestra</b>No le pases a Factorum la <code>ARCANUM_API_KEY</code> de Arcanum: es de rol admin y sin límite de CUITs.</div>
+
+<h2>2. En Factorum: la sección Arcanum</h2>
+<table>
+  <thead><tr><th style="width:30%">Campo</th><th>Qué va</th></tr></thead>
+  <tbody>
+    <tr><td>URL interna</td><td>Cómo llega Factorum a Arcanum desde el servidor. En el mismo compose, <code>http://arcanum:8094</code>.</td></tr>
+    <tr><td>URL pública</td><td>La que ve el navegador. Se usa para el pase de la suite.</td></tr>
+    <tr><td>Clave de Arcanum</td><td>La del paso 1 (<code>ark_...</code>). Se guarda cifrada.</td></tr>
+    <tr><td>CUIT consultante</td><td>El CUIT con certificado y WSCDC en Arcanum, para cuando el lote no tiene cliente.</td></tr>
+  </tbody>
+</table>
+<p><strong>Probar</strong> consulta la salud de Arcanum y una lista de solo lectura. Por entorno: <code>ARCANUM_URL</code>, <code>ARCANUM_URL_PUBLICA</code>, <code>ARCANUM_API_KEY</code> y <code>ARCANUM_CUIT_CONSULTANTE</code>.</p>
+
+<h2>3. De Arcanum a Factorum</h2>
+<p>Para que Arcanum muestre la pestaña «Facturas recibidas», sus herramientas MCP y el pase hacia Factorum, Arcanum necesita <code>FACTORUM_URL</code> y <code>FACTORUM_TOKEN</code> (o su menú «Factorum»). El token es una clave de Factorum: creala en <strong>Claves de API</strong> con «Puede abrir sesiones de la suite» si también querés el pase, o usá <code>FACTORUM_API_KEY</code> con <code>FACTORUM_API_KEY_SUITE_TOPE</code>. Como módulo, el repo de Arcanum trae <code>docker-compose.factorum.yml</code>.</p>
+
+<h2>4. El pase de la suite</h2>
+<p>Con las dos apps conectadas y sus URL públicas cargadas, arriba a la derecha aparece la <strong>grilla de la suite</strong>. Un toque y entrás a la otra app sin volver a loguearte. El pase sirve una vez, vence a los 60 segundos y la persona entra con <strong>su</strong> rol en la otra app (venir de la otra no la escala), topeado por el rol tope de la clave. Si no tiene cuenta, se crea con el rol que trae, también topeado, salvo que apagues «Crear la cuenta de quien llega desde otra app».</p>
+
+<!-- 09 -->
+<h1 class="capitulo"><span class="num">09</span>Lockatus</h1>
+<p class="bajada">Lockatus es el inicio de sesión único de la Suite Escriba (un proveedor OpenID Connect). Con Factorum federado, el login muestra «Entrar con Lockatus». Funciona igual con otro proveedor OIDC.</p>
+
+<h2>1. En Lockatus</h2>
+<ul>
+  <li>Una aplicación <strong>confidencial</strong> (con client secret), flujo <strong>Authorization Code</strong> con <strong>PKCE S256</strong>.</li>
+  <li><strong>Redirect URI</strong>, exacta: <code>https://&lt;tu Factorum&gt;/api/auth/oidc/callback</code>. La pantalla la muestra para copiar.</li>
+  <li><strong>Scopes</strong>: <code>openid profile email</code>. Factorum reconoce a cada persona por su email verificado.</li>
+  <li><strong>Rol</strong>: en el claim <code>role</code> del <code>id_token</code>: <code>superadmin</code>, <code>admin</code>, <code>usuario</code> (u <code>operador</code>) o <code>lectura</code>. Con otro nombre o anidado, se configura en «Claim del rol».</li>
+</ul>
+
+<h2>2. En Factorum</h2>
+<p>En Configuración, <strong>Lockatus</strong>: el emisor (la URL de Lockatus, como la publica en <code>/.well-known/openid-configuration</code>), el client ID y el client secret (queda cifrado). <strong>Probar</strong> lee el discovery y las claves. Hace falta la URL pública.</p>
+
+<h2>Quién entra y con qué rol</h2>
+<ul>
+  <li>Si el email ya tiene cuenta en Factorum, entra con <strong>su rol y sus clientes de Factorum</strong>: Lockatus no lo escala ni lo baja.</li>
+  <li>Si no tiene cuenta, se crea con el rol del claim o con el rol por defecto (<code>lectura</code>, salvo que elijas otro). <strong>Usuario y lectura nacen sin clientes</strong> hasta que un admin se los asigna.</li>
+  <li><strong>Solo se entra con Lockatus</strong>: el login con contraseña desaparece y el servidor lo rechaza. Se activa solo desde una sesión abierta con Lockatus, para no quedar afuera.</li>
+</ul>
+<div class="aviso"><b>Salida de emergencia</b>Si Lockatus se cae con «Solo se entra con Lockatus» activo, poné <code>FACTORUM_LOGIN_LOCAL=1</code> en el entorno y reiniciá: vuelve el login con contraseña para quien la tiene. Sacala cuando Lockatus vuelva.</div>
+
+<!-- 10 -->
+<h1 class="capitulo"><span class="num">10</span>Correo entrante y saliente</h1>
+<p class="bajada">Las facturas también llegan por mail. Factorum toma solo los adjuntos: el texto del mail ni se lee ni se guarda.</p>
+
+<h2>Correo entrante: cuatro formas</h2>
+<p>Configuración, <strong>Correo entrante</strong>. Una forma activa a la vez, se cambia en caliente.</p>
+<table>
+  <thead><tr><th style="width:22%">Forma</th><th>Cómo</th><th style="width:28%">Para quién</th></tr></thead>
+  <tbody>
+    <tr><td><strong>IMAP</strong> (por defecto)</td><td>Revisa los no leídos de una carpeta cada 60 s y los marca como leídos o los mueve a «Factorum».</td><td>Gmail (contraseña de aplicación), el dominio o Microsoft 365.</td></tr>
+    <tr><td><strong>Cloudflare Email Routing</strong></td><td>Un Email Worker firma cada mail (HMAC-SHA256) y lo manda a Factorum. El código del Worker viene en la pantalla.</td><td>Dominios en Cloudflare: llega al instante.</td></tr>
+    <tr><td><strong>Proveedor</strong></td><td>Mailgun (con su firma), Postmark o SendGrid (con un token en la URL).</td><td>Si ya usás uno.</td></tr>
+    <tr><td><strong>Gmail con permiso de Google</strong></td><td>OAuth (PKCE, permiso <code>gmail.modify</code>): lee una etiqueta y se la saca al procesar.</td><td>Gmail sin contraseña de aplicación.</td></tr>
+  </tbody>
+</table>
+<div class="tip"><b>Contraseñas de aplicación de Google</b>Google las muestra en cuatro grupos («abcd efgh ijkl mnop»). Pegala como viene: Factorum le saca los espacios al guardarla y al usarla.</div>
+
+<h2>Las reglas, para todas</h2>
+<ul>
+  <li><strong>Remitentes permitidos</strong> (emails o <code>@dominio</code>): lo de los demás queda en <strong>Correo retenido</strong>, donde un admin lo acepta o lo descarta. Se borra a los 30 días. Sin lista, todo queda retenido.</li>
+  <li><strong>El cliente</strong> sale de <code>facturas+CUIT@dominio</code> o del remitente cargado en <strong>Clientes y canales</strong>.</li>
+  <li><strong>Sin duplicados</strong> por <code>Message-ID</code>, y los archivos por su SHA-256.</li>
+  <li>Tope de 25 MB por mail.</li>
+</ul>
+
+<h2>Correo saliente</h2>
+<p>Configuración, <strong>Correo saliente</strong>: SMTP con STARTTLS o TLS implícito. Sirve para responder al remitente cuando termina el lote (en el mismo hilo), para los avisos (lote terminado, apócrifos o adulterados a los admins, resumen de los lunes a las 8) y para los links de contraseña: la invitación al crear a alguien y «Olvidé mi contraseña». El remitente va como <code>Factorum &lt;facturas@estudio.com.ar&gt;</code>; si lo escribís mal, la pantalla dice cómo va.</p>
+
+<!-- 11 -->
+<h1 class="capitulo"><span class="num">11</span>IA, opcional</h1>
+<p class="bajada">Por defecto, ninguna IA ve los comprobantes. Si la prendés, solo se usa cuando el QR, el texto y el OCR no pudieron leer un comprobante completo, y solo completa campos vacíos.</p>
+
+<ol class="pasos">
+  <li><strong>Proveedor</strong>: Ollama (en tu servidor), OpenAI, Anthropic, Google Gemini, OpenRouter u otro compatible con OpenAI. La URL se completa sola.</li>
+  <li><strong>Clave</strong>, si el proveedor la pide (Ollama no). Al lado está el link a dónde se saca.</li>
+  <li><strong>Modelo</strong>: Factorum le pide la lista al proveedor y deja los que leen imágenes, con los probados por Factorum arriba.</li>
+  <li><strong>Probar</strong> manda un ticket de prueba y dice qué leyó y cuánto tardó.</li>
+</ol>
+
+<h2>Local o externa</h2>
+<p>Una IA <strong>local</strong> (Ollama en tu servidor, un nombre sin punto, una IP privada) no saca los comprobantes de tu servidor, pero sin GPU es lenta y lee menos. Una <strong>externa</strong> es rápida y lee mejor, pero las páginas que necesitan IA salen de tu servidor, con todo lo que tengan.</p>
+<div class="aviso"><b>Una IA externa no se usa sin aceptar el aviso</b>Al guardarla aparece a dónde viajan los datos, cuánto tiempo se guardan, si entrenan con ellos y qué queda en Factorum. Hay que tocar «Entiendo y quiero usarla»; queda registrado quién, cuándo y para qué host. Si viene por variables de entorno, Factorum no la usa hasta que un superadmin la acepta en la pantalla. Cada persona ve el mismo aviso la primera vez.</div>
+
+<!-- 12 -->
+<h1 class="capitulo"><span class="num">12</span>R2 y copias de seguridad</h1>
+<p class="bajada">Los archivos y las copias de la base salen del proceso comprimidos y cifrados: ni el disco ni el bucket los ven en claro.</p>
+
+<h2>R2 (o cualquier S3)</h2>
+<p>Sin R2, los originales quedan en el volumen (<code>/data/almacen</code>). Con R2 (Configuración, Almacenamiento R2), lo nuevo va al bucket y lo viejo se sigue leyendo del disco. Para pasar lo del disco a R2, el botón <strong>Pasar lo del disco a R2</strong> (o <code>factorum r2 migrar</code>):</p>
+<ul>
+  <li>sube cada objeto tal cual y lo <strong>verifica</strong> (tamaño y SHA-256);</li>
+  <li>es <strong>reanudable</strong> y se puede pausar;</li>
+  <li><strong>no borra nada del disco</strong>: al terminar, «Liberar el disco» borra solo lo verificado.</li>
+</ul>
+
+<h2>Copias de la base</h2>
+<p>En Configuración, <strong>Copias de seguridad</strong>: una copia diaria (por defecto a las 03:30 de Buenos Aires), 14 diarias y la primera de cada uno de los últimos 12 meses, con <strong>Descargar</strong> y «Hacer una copia ahora». Van a R2 si está activo; si no, a <code>/data/copias</code>. Son copias lógicas hechas por Factorum, en una sola transacción, comprimidas con zstd y <strong>cifradas con la master key</strong>. No llevan los archivos de las facturas (están en R2 o en el disco).</p>
+
+<h2>Restaurar</h2>
+<pre><code><span class="c"># 1. Verificar, sin tocar nada</span>
+factorum restaurar copias/factorum-20261127-033000.copia
+<span class="c"># 2. Restaurar (antes hace una copia de lo que hay; si algo falla, queda como estaba)</span>
+factorum restaurar copias/factorum-20261127-033000.copia --confirmar
+<span class="c"># 3. Reiniciar Factorum</span></code></pre>
+<p>En EasyPanel, los comandos van en la pestaña <strong>Consola</strong> del servicio; después, <strong>Restart</strong>. Hace falta la misma master key. Una copia de un Factorum más nuevo no se restaura con uno más viejo.</p>
+
+<!-- 13 -->
+<h1 class="capitulo"><span class="num">13</span>Actualizar y solución de problemas</h1>
+<p class="bajada">Actualizar es bajar la imagen nueva. El esquema se actualiza solo al arrancar.</p>
+<pre><code>factorum copia                 <span class="c"># antes, por las dudas (o «Hacer una copia ahora»)</span>
+docker compose pull &amp;&amp; docker compose up -d</code></pre>
+<p>En EasyPanel, <strong>Deploy</strong> en el servicio. Después de cada actualización, la pantalla muestra las novedades de la versión (menú, Novedades).</p>
+
+<h2>Lo más común</h2>
+<table>
+  <thead><tr><th style="width:36%">Síntoma</th><th>Qué hacer</th></tr></thead>
+  <tbody>
+    <tr><td>No arranca: «falta FACTORUM_MASTER_KEY»</td><td>Definila por entorno: 64 caracteres hexadecimales (<code>openssl rand -hex 32</code>).</td></tr>
+    <tr><td>Perdí el código del primer superadmin</td><td><code>factorum salud</code> en el contenedor lo muestra. Si reiniciaste, hay uno nuevo.</td></tr>
+    <tr><td>Entro y la sesión no queda</td><td>Revisá la URL pública: con <code>https://</code>, la cookie sale con <code>Secure</code> y el navegador tiene que entrar por HTTPS.</td></tr>
+    <tr><td>Constatar dice «no verificable» o Arcanum responde 403</td><td>La clave de Arcanum no incluye ese CUIT, o al CUIT consultante le falta WSCDC. Mirá el uso de la clave en Arcanum.</td></tr>
+    <tr><td>La conciliación avisa que el período no está completo</td><td>Arcanum todavía no bajó Mis Comprobantes de esas fechas: sincronizalo en Arcanum.</td></tr>
+    <tr><td>Los mails no entran</td><td>Mirá <strong>Correo retenido</strong>: sin remitentes permitidos, todo queda retenido. Con IMAP, <strong>Probar</strong> dice si pudo entrar.</td></tr>
+    <tr><td>Lockatus no responde y no se puede entrar</td><td><code>FACTORUM_LOGIN_LOCAL=1</code> y reiniciar (capítulo 9).</td></tr>
+    <tr><td>La IA externa no se usa</td><td>Falta aceptar su aviso en Configuración, IA (visión). El log del arranque lo avisa.</td></tr>
+  </tbody>
+</table>
+
+<div class="contratapa">
+  <svg class="marca" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0b5d6b"/><rect x="20" y="13" width="8.5" height="38" rx="2.4" fill="#fff"/><rect x="20" y="13" width="26" height="8.2" rx="2.4" fill="#fff"/><rect x="20" y="27.6" width="18" height="7.6" rx="2.4" fill="#fff"/></svg>
+  <h2>Factorum</h2>
+  <p>Lector self-hosted de facturas y tickets de ARCA.<br>Open source, licencia Apache-2.0. El hermano de Arcanum, parte de la Suite Escriba.</p>
+  <p style="margin-top:6mm"><code>github.com/diegoparras/factorum</code></p>
+  <p style="margin-top:10mm;font-size:8.5pt">Factorum es un proyecto independiente, sin relación con ARCA. Las capturas usan datos ficticios.</p>
+</div>
+</main>
+</body>
+</html>

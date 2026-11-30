@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Factorum, presentación</title>
+<!--
+  Video de presentación de Factorum (60 s). Las escenas empiezan donde dice grilla.js, la misma
+  grilla que usa musica.py para los golpes: render(t) dibuja el cuadro del segundo t. video.py lo
+  recorre a 30 cuadros por segundo y arma el MP4. Abierto en el navegador, ?t=31 muestra ese segundo
+  y ?play reproduce en tiempo real (sin sonido).
+-->
+<script src="grilla.js"></script>
+<style>
+  @font-face { font-family: Inter; src: url("../../../web/vendor/fonts/inter-var-latin.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: Inter; src: url("../../../web/vendor/fonts/inter-var-latin-ext.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+0100-024F; }
+  @font-face { font-family: "JetBrains Mono"; src: url("../../../web/vendor/fonts/jetbrains-mono-latin.woff2") format("woff2"); }
+  :root { --acento: #0b5d6b; --acento-2: #4fb0c0; --claro: #8fd3df; --fondo: #031417; --tinta: #eef7f8; --suave: #93b4ba;
+    --ok: #3fbf8f; --mal: #e5645c; --ojo: #e2a84b; --arcanum: #27408b; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--fondo); }
+  body { font-family: Inter, system-ui, sans-serif; color: var(--tinta); -webkit-font-smoothing: antialiased; }
+  #lienzo { position: absolute; inset: 0; overflow: hidden;
+    background: radial-gradient(1200px 800px at 72% 18%, #0b3a42 0%, transparent 60%),
+                radial-gradient(900px 700px at 8% 92%, #082a30 0%, transparent 60%), var(--fondo); }
+  .renglones { position: absolute; inset: -200px; opacity: .1;
+    background-image: linear-gradient(#4fb0c0 1px, transparent 1px); background-size: 100% 60px; }
+  .viñeta { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%); pointer-events: none; }
+  .escena { position: absolute; inset: 0; opacity: 0; }
+  .centro { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .titulo { font-weight: 800; letter-spacing: -.035em; line-height: 1.04; }
+  .sub { color: var(--suave); font-weight: 500; }
+  .mono { font-family: "JetBrains Mono", monospace; }
+  .letra { display: inline-block; }
+  .arriba { position: absolute; left: 0; right: 0; text-align: center; }
+
+  /* Escena 2: el caos */
+  .papel { position: absolute; border-radius: 14px; background: #f4f6f7; color: #1b2a2e; box-shadow: 0 24px 60px rgba(0,0,0,.5); padding: 22px 26px; }
+  .mail { width: 470px; }
+  .mail .de { font-size: 19px; color: #5a6b70; display: flex; align-items: center; gap: 10px; }
+  .mail .asunto { font-size: 25px; font-weight: 700; margin-top: 6px; }
+  .mail .adj { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .mail .adj span { font-family: "JetBrains Mono", monospace; font-size: 15px; padding: 4px 10px; border-radius: 8px; background: #e3e9eb; color: #31454a; }
+  .pdf { width: 250px; height: 320px; padding: 18px; }
+  .pdf .tag { position: absolute; top: 16px; right: 16px; font-size: 15px; font-weight: 800; color: #fff; background: #c8463d; border-radius: 6px; padding: 3px 8px; }
+  .pdf .l { height: 10px; border-radius: 5px; background: #d5dcde; margin: 14px 0; }
+  .pdf .nom { position: absolute; bottom: 16px; left: 18px; right: 18px; font-family: "JetBrains Mono", monospace; font-size: 14px; color: #4a5b60; word-break: break-all; }
+  .ticket { width: 230px; padding: 16px 14px 26px; background: linear-gradient(170deg, #f1ecdf, #d9d3c3); border-radius: 4px;
+    font-family: "JetBrains Mono", monospace; font-size: 13.5px; line-height: 1.35; white-space: pre; color: #3a3a3a; filter: blur(.4px); }
+  .chat { width: 400px; background: #0f2a2f; color: #e8f4f5; border: 1px solid rgba(255,255,255,.12); }
+  .chat .burbuja { background: #1d5a4c; border-radius: 14px 14px 4px 14px; padding: 12px 16px; font-size: 21px; margin-left: 40px; }
+  .chat .foto { height: 120px; border-radius: 10px; margin: 10px 0 0 40px; background: linear-gradient(160deg, #8a7f6e, #4a4237);
+    display: grid; place-items: center; }
+  .chat .foto div { width: 70px; height: 96px; background: #eee9dc; transform: rotate(-8deg); border-radius: 3px; }
+  .panel { position: absolute; border-radius: 22px; background: #0a2226; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 40px 120px rgba(0,0,0,.55); overflow: hidden; }
+  .panel .barra { height: 50px; background: #0e2c31; display: flex; align-items: center; gap: 10px; padding: 0 22px; font-size: 19px; color: var(--suave); }
+  .panel .barra i { width: 13px; height: 13px; border-radius: 50%; background: #23484f; display: block; }
+  .fila-cae { display: grid; grid-template-columns: 60px 330px 1fr 230px; align-items: center; padding: 0 30px; height: 64px;
+    border-bottom: 1px solid rgba(255,255,255,.06); font-size: 22px; }
+  .fila-cae .mono { font-size: 20px; color: #cfe3e6; }
+  .fila-cae.activa { background: rgba(79,176,192,.12); }
+  .estado-cae { font-size: 19px; color: var(--suave); display: flex; align-items: center; gap: 10px; }
+  .estado-cae.ok { color: var(--ok); }
+  .rueda { width: 20px; height: 20px; border-radius: 50%; border: 3px solid rgba(255,255,255,.2); border-top-color: var(--acento-2); }
+  .hoja { position: absolute; background: #fbfcfc; color: #1b2a2e; border-radius: 10px; overflow: hidden; box-shadow: 0 40px 120px rgba(0,0,0,.55); }
+  .hoja table { border-collapse: collapse; font-size: 26px; }
+  .hoja th { background: #e4ecee; font-weight: 600; color: #42575c; padding: 12px 16px; border: 1px solid #c9d5d8; text-align: left; }
+  .hoja td { padding: 10px 16px; border: 1px solid #dbe4e6; font-family: "JetBrains Mono", monospace; font-size: 23px; height: 60px; min-width: 120px; }
+  .hoja td.err { background: #fde3e0; color: #b3261e; font-weight: 700; }
+  .hoja .cursor { display: inline-block; width: 2px; height: 22px; background: #1b2a2e; vertical-align: middle; margin-left: 2px; }
+  .nota-roja { position: absolute; padding: 14px 22px; border-radius: 12px; background: #b3261e; color: #fff; font-size: 24px; font-weight: 700; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+
+  /* Escena 4: Factorum */
+  .marca { width: 210px; height: 210px; }
+  .caja { position: absolute; border-radius: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.14); }
+  .caja .n { font-family: "JetBrains Mono", monospace; font-size: 20px; color: var(--acento-2); }
+  .caja .t { font-size: 40px; font-weight: 750; letter-spacing: -.02em; margin-top: 10px; }
+  .caja .d { font-size: 22px; color: var(--suave); margin-top: 8px; padding: 0 18px; }
+  .caja.luz { background: linear-gradient(160deg, rgba(79,176,192,.3), rgba(11,93,107,.35)); border-color: rgba(143,211,223,.7); box-shadow: 0 0 70px rgba(79,176,192,.35); }
+  .flecha { position: absolute; height: 5px; background: linear-gradient(90deg, var(--acento-2), #fff); border-radius: 4px; transform-origin: left center; }
+  .doc { position: absolute; width: 74px; height: 94px; border-radius: 8px; background: #f4f6f7; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  .doc::after { content: ""; position: absolute; left: 12px; bottom: 12px; width: 26px; height: 26px; background:
+    repeating-linear-gradient(90deg, #1b2a2e 0 3px, transparent 3px 6px), repeating-linear-gradient(0deg, #1b2a2e 0 3px, transparent 3px 6px); opacity: .8; }
+  .control { display: flex; align-items: center; gap: 26px; font-size: 40px; font-weight: 600; height: 78px; }
+  .control .ic { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; border: 2px solid rgba(255,255,255,.2); flex: 0 0 52px; }
+  .control.ok .ic { background: rgba(63,191,143,.18); border-color: var(--ok); }
+  .control.mal .ic { background: rgba(229,100,92,.2); border-color: var(--mal); }
+  .control .ic svg { width: 30px; height: 30px; }
+  .veredicto { padding: 18px 34px; border-radius: 999px; font-size: 34px; font-weight: 700; border: 2px solid; display: inline-flex; align-items: center; gap: 14px; }
+  .veredicto.ok { color: #c9f2e2; border-color: var(--ok); background: rgba(63,191,143,.14); }
+  .veredicto.mal { color: #ffd9d6; border-color: var(--mal); background: rgba(229,100,92,.16); }
+
+  /* Montaje de capturas */
+  .ventana { position: absolute; border-radius: 18px; overflow: hidden; background: #fff;
+    box-shadow: 0 50px 140px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08); }
+  .ventana .barra { height: 46px; background: #eef2f3; display: flex; align-items: center; gap: 9px; padding: 0 18px; }
+  .ventana .barra i { width: 13px; height: 13px; border-radius: 50%; display: block; }
+  .ventana .barra span { margin-left: 16px; font-size: 18px; color: #6b7a7e; background: #fff; border-radius: 8px; padding: 5px 16px; }
+  .ventana .vista { position: relative; overflow: hidden; }
+  .ventana .vista img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; transform-origin: 30% 20%; }
+  .rotulo { position: absolute; left: 110px; top: 380px; width: 620px; }
+  .rotulo .n { font-family: "JetBrains Mono", monospace; font-size: 26px; color: var(--acento-2); }
+  .rotulo h2 { font-size: 70px; line-height: 1.04; font-weight: 800; letter-spacing: -.03em; margin: 18px 0 26px; }
+  .rotulo p { font-size: 32px; line-height: 1.4; color: var(--suave); }
+  .candado { width: 170px; height: 170px; }
+  .pildora { padding: 14px 26px; border-radius: 14px; font-size: 30px; font-weight: 600; background: rgba(79,176,192,.12);
+    border: 1px solid rgba(79,176,192,.45); color: #def3f6; white-space: nowrap; }
+
+  /* Cifras e instalación */
+  .cifra { position: absolute; width: 390px; height: 250px; border-radius: 28px; background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.12); display: flex; flex-direction: column; justify-content: center; padding: 0 36px; }
+  .cifra b { font-size: 88px; font-weight: 800; letter-spacing: -.04em; color: #fff; }
+  .cifra span { font-size: 27px; color: var(--suave); margin-top: 6px; line-height: 1.3; }
+  .telefono { position: absolute; width: 372px; height: 790px; border-radius: 54px; background: #050d0f; padding: 14px;
+    box-shadow: 0 50px 140px rgba(0,0,0,.6), 0 0 0 2px rgba(255,255,255,.12); }
+  .telefono div { width: 100%; height: 100%; border-radius: 42px; overflow: hidden; background: #fff; }
+  .telefono img { width: 100%; display: block; }
+  .tapa { position: absolute; inset: 0; background: radial-gradient(ellipse 1000px 420px at 50% 50%, rgba(2,10,12,.92) 0%, rgba(2,10,12,.6) 55%, transparent 100%); }
+
+  /* Cierre */
+  .hermanos { display: flex; align-items: center; gap: 46px; }
+  .hermanos svg { display: block; }
+  .lazo { width: 120px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #6b8bd6, #4fb0c0); }
+  .flash { position: absolute; inset: 0; background: #e8fbfd; opacity: 0; }
+  .progreso { position: absolute; left: 0; bottom: 0; height: 6px; background: linear-gradient(90deg, var(--acento), var(--acento-2)); }
+</style>
+</head>
+<body>
+<div id="lienzo">
+  <div class="renglones" id="renglones"></div>
+
+  <!-- Fin de mes: los papeles llegan de todos lados -->
+  <section class="escena" id="papeles">
+    <div id="pps"></div>
+    <div class="tapa" id="ppTapa"></div>
+    <div class="escena centro" id="ppTxt" style="opacity:1">
+      <div class="mono" id="ppHora" style="font-size:30px;color:var(--acento-2);letter-spacing:.12em">30 DE NOVIEMBRE · 23:47</div>
+      <div class="titulo" id="ppT" style="font-size:150px;margin-top:26px;text-shadow:0 8px 40px rgba(0,0,0,.8)">Fin de mes.</div>
+    </div>
+  </section>
+
+  <!-- Cada CAE, uno por uno -->
+  <section class="escena" id="cae">
+    <div class="titulo arriba" id="caeT" style="top:90px;font-size:84px">Cada CAE, uno por uno.</div>
+    <div class="panel" id="caePanel" style="left:260px;top:250px;width:1400px;height:640px">
+      <div class="barra"><i></i><i></i><i></i><span style="margin-left:18px">Constatación de comprobantes · ARCA</span></div>
+      <div id="caeFilas"></div>
+    </div>
+    <div class="mono arriba" id="caeCuenta" style="top:930px;font-size:34px;color:var(--suave)"></div>
+  </section>
+
+  <!-- Y el Libro IVA, a mano -->
+  <section class="escena" id="iva">
+    <div class="titulo arriba" id="ivaT" style="top:90px;font-size:84px">Y el Libro IVA, a mano.</div>
+    <div class="hoja" id="ivaHoja" style="left:270px;top:250px"><table id="ivaTabla"></table></div>
+    <div class="nota-roja" id="ivaNota" style="left:1180px;top:720px">No cierra por $ 1.014,00</div>
+  </section>
+
+  <!-- Hasta ahora -->
+  <section class="escena centro" id="hasta">
+    <div class="titulo" id="hastaT" style="font-size:120px;letter-spacing:-.02em">Hasta ahora.</div>
+  </section>
+
+  <!-- FACTORUM -->
+  <section class="escena centro" id="logo">
+    <svg class="marca" id="logoMarca" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M15 5h25l11 11v40a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3z" fill="#fff" stroke="#cfd0d8" stroke-width="1.6"/>
+      <path d="M40 5v8a3 3 0 0 0 3 3h8" fill="#eef0f3" stroke="#cfd0d8" stroke-width="1.6" stroke-linejoin="round"/>
+      <rect x="18" y="12" width="15" height="3" rx="1.5" fill="#c3c6cf"/><rect x="18" y="18" width="10" height="3" rx="1.5" fill="#c3c6cf"/>
+      <rect x="18" y="26" width="27" height="27" rx="6" fill="#0b5d6b"/>
+      <rect x="25" y="32" width="4.6" height="15.5" rx="1.3" fill="#fff"/><rect x="25" y="32" width="13.5" height="4.4" rx="1.3" fill="#fff"/>
+      <rect x="25" y="38.6" width="9.5" height="4" rx="1.3" fill="#fff"/>
+    </svg>
+    <div class="titulo" id="logoNombre" style="font-size:160px;margin-top:40px"></div>
+    <div class="sub" id="logoTag" style="font-size:48px;margin-top:22px">Lee, controla y constata. Solo.</div>
+  </section>
+
+  <!-- Lo lee solo -->
+  <section class="escena" id="lee">
+    <div class="titulo arriba" id="leeT" style="top:120px;font-size:100px">Lo lee solo.</div>
+    <div id="leeCajas"></div>
+    <div class="doc" id="leeDoc"></div>
+    <div class="doc" id="leeFoto" style="background:linear-gradient(170deg,#f1ecdf,#cfc8b6);border-radius:3px"></div>
+    <div class="sub arriba" id="leeSub1" style="top:830px;font-size:42px">Una factura de ARCA: <b style="color:#fff">15 ms</b>. Sin IA.</div>
+    <div class="sub arriba" id="leeSub2" style="top:830px;font-size:42px">Una foto torcida: <b style="color:#fff">OCR</b>. La IA, opcional.</div>
+  </section>
+
+  <!-- Controla -->
+  <section class="escena" id="controla">
+    <div class="titulo arriba" id="ctT" style="top:90px;font-size:88px">Controla como un contador.</div>
+    <div id="ctLista" style="position:absolute;left:330px;top:270px"></div>
+    <div class="nota-roja" id="ctNota" style="left:1060px;top:730px;font-size:30px;max-width:680px;line-height:1.35">Adulterado: el texto dice $ 5.525.000 y el QR de ARCA, $ 552.500.</div>
+  </section>
+
+  <!-- Constata con ARCA, a través de Arcanum -->
+  <section class="escena" id="constata">
+    <div class="titulo arriba" id="csT" style="top:100px;font-size:80px">Constata con ARCA, a través de Arcanum.</div>
+    <div class="caja" id="csF" style="left:150px;top:340px;width:440px;height:240px">
+      <svg viewBox="0 0 64 64" style="width:80px;height:80px"><rect x="10" y="6" width="44" height="52" rx="10" fill="#0b5d6b"/><rect x="24" y="16" width="6.5" height="31" rx="1.8" fill="#fff"/><rect x="24" y="16" width="20" height="6.5" rx="1.8" fill="#fff"/><rect x="24" y="29" width="14" height="6" rx="1.8" fill="#fff"/></svg>
+      <div class="t" style="margin-top:12px">Factorum</div></div>
+    <div class="flecha" id="csF1" style="left:610px;top:458px;width:110px"></div>
+    <div class="caja" id="csA" style="left:740px;top:320px;width:440px;height:280px;background:linear-gradient(160deg,#2f4ea6,#1c2f6d);border-color:rgba(255,255,255,.25);box-shadow:0 30px 90px rgba(39,64,139,.45)">
+      <svg viewBox="0 0 64 64" style="width:84px;height:84px"><path fill="#fff" fill-rule="evenodd" d="M12 56 L12 26 A20 20 0 0 1 52 26 L52 56 L43 56 L43 26 A11 11 0 0 0 21 26 L21 56 Z"/><rect x="21" y="41" width="22" height="6" rx="1" fill="#fff"/></svg>
+      <div class="t" style="margin-top:12px">Arcanum</div><div class="d" style="color:#cfd9f5">tu gateway de ARCA</div></div>
+    <div class="flecha" id="csF2" style="left:1200px;top:458px;width:110px"></div>
+    <div class="caja" id="csC" style="left:1330px;top:340px;width:440px;height:240px">
+      <div class="t">ARCA</div><div class="d">WSCDC y base de apócrifos</div></div>
+    <div id="csV" style="position:absolute;left:0;right:0;top:720px;display:flex;justify-content:center;gap:28px"></div>
+  </section>
+
+  <!-- Montaje de pantallas -->
+  <section class="escena" id="montaje">
+    <div class="rotulo" id="mtR"><div class="n" id="mtN"></div><h2 id="mtH"></h2><p id="mtP"></p></div>
+    <div class="ventana" id="mtV" style="left:790px;top:150px;width:1030px;height:780px">
+      <div class="barra"><i style="background:#ef6b5e"></i><i style="background:#f4bf4f"></i><i style="background:#61c454"></i><span id="mtUrl">factorum.tuestudio.com.ar</span></div>
+      <div class="vista" style="height:734px"><img id="mtImg" alt=""></div>
+    </div>
+    <div class="telefono" id="tel1" style="left:900px;top:145px"><div><img id="tel1img" alt=""></div></div>
+    <div class="telefono" id="tel2" style="left:1330px;top:145px"><div><img id="tel2img" alt=""></div></div>
+  </section>
+
+  <!-- Tus datos -->
+  <section class="escena centro" id="tusdatos">
+    <div class="titulo" id="tdT" style="font-size:130px">Tus datos.</div>
+  </section>
+
+  <!-- Tus datos. Tu servidor. -->
+  <section class="escena" id="servidor">
+    <div class="titulo arriba" id="svT" style="font-size:132px">Tus datos. <span style="color:var(--claro)">Tu servidor.</span></div>
+    <div class="sub arriba" id="svSub" style="font-size:40px">Self-hosted · Open source · Cifrado · Sin IA obligatoria</div>
+    <div class="cifra" id="c1" style="left:225px;top:520px"><b>15 ms</b><span>por factura de ARCA, con QR y texto</span></div>
+    <div class="cifra" id="c2" style="left:765px;top:520px"><b>1.000</b><span>facturas en 27 s, de punta a punta</span></div>
+    <div class="cifra" id="c3" style="left:1305px;top:520px"><b>0</b><span>IA obligatoria: la local, si querés</span></div>
+  </section>
+
+  <!-- Cierre -->
+  <section class="escena centro" id="cierre">
+    <div class="hermanos" id="ciH">
+      <svg viewBox="0 0 64 64" style="width:150px;height:150px" id="ciArc" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#27408b"/>
+        <path fill="#fff" fill-rule="evenodd" d="M12 56 L12 26 A20 20 0 0 1 52 26 L52 56 L43 56 L43 26 A11 11 0 0 0 21 26 L21 56 Z"/><rect x="21" y="41" width="22" height="6" rx="1" fill="#fff"/></svg>
+      <div class="lazo" id="ciLazo"></div>
+      <svg viewBox="0 0 64 64" style="width:190px;height:190px" id="ciFac" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#0b5d6b"/>
+        <rect x="20" y="13" width="8.5" height="38" rx="2.4" fill="#fff"/><rect x="20" y="13" width="26" height="8.2" rx="2.4" fill="#fff"/><rect x="20" y="27.6" width="18" height="7.6" rx="2.4" fill="#fff"/></svg>
+    </div>
+    <div class="titulo" id="ciN" style="font-size:132px;margin-top:40px">Factorum</div>
+    <div class="sub" id="ciS" style="font-size:40px;margin-top:18px;color:#cfe6ea">Factorum · Arcanum · Suite Escriba</div>
+    <div class="mono" id="ciU" style="font-size:38px;margin-top:40px;color:var(--claro)">github.com/diegoparras/factorum</div>
+    <div class="sub" id="ciE" style="font-size:28px;margin-top:30px">Self-hosted · Open source · Apache-2.0</div>
+    <div class="sub" id="ciL" style="font-size:20px;margin-top:64px;opacity:.7">Proyecto independiente, sin relación con ARCA. Datos de las capturas: ficticios.</div>
+  </section>
+
+  <div class="viñeta"></div>
+  <div class="flash" id="flash"></div>
+  <div class="progreso" id="progreso"></div>
+</div>
+
+<script>
+// ---------- tiempo y utilidades ----------
+const G = window.GRILLA;
+const DUR = G.duracion;
+const E = {}, FIN = {};   // dónde empieza y dónde termina cada escena, según la grilla
+G.escenas.forEach((e, i) => { E[e.id] = e.t; FIN[e.id] = i + 1 < G.escenas.length ? G.escenas[i + 1].t : DUR; });
+const PULSO = .5;         // el pulso que comparten las tres músicas
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const easeInOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const back = (x) => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+// Ruido determinista (sin Math.random: cada cuadro sale igual).
+const hash = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+function ver(el, o, tx = 0, ty = 0, s = 1, extra = '') {
+  el.style.opacity = o; el.style.transform = `translate(${tx}px,${ty}px) scale(${s}) ${extra}`;
+}
+// Ventana de una escena: aparece en [a, a+ent] y se va en [b-sal, b].
+function ventana(t, a, b, ent = .4, sal = .3) {
+  if (t < a || t > b) return 0;
+  return Math.min(ent ? easeOut(prog(t, a, a + ent)) : 1, sal ? 1 - easeInOut(prog(t, b - sal, b)) : 1);
+}
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#3fbf8f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const CRUZ = '<svg viewBox="0 0 24 24" fill="none" stroke="#e5645c" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+// ---------- contenido ----------
+// El caos: mails, PDFs, tickets y fotos que llegan de todos lados.
+const MAIL = (de, asunto, adj) => `<div class="papel mail"><div class="de"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5a6b70" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>${de}</div><div class="asunto">${asunto}</div><div class="adj">${adj.map((a) => `<span>${a}</span>`).join('')}</div></div>`;
+const PDF = (nom) => `<div class="papel pdf"><div class="tag">PDF</div><div class="l" style="width:60%"></div><div class="l"></div><div class="l" style="width:80%"></div><div class="l" style="width:45%"></div><div class="l"></div><div class="nom">${nom}</div></div>`;
+const TICKET = (txt) => `<div class="papel ticket">${txt}</div>`;
+const CHAT = (txt) => `<div class="papel chat"><div class="burbuja">${txt}</div><div class="foto"><div></div></div></div>`;
+const PAPELES = [
+  [MAIL('La Espiga Dorada', 'Fwd: facturas de octubre', ['harinera.pdf', 'lacteos.pdf', '+10']), 90, 120, -4],
+  [PDF('FACTURA_A_0004-00012001.pdf'), 1400, 90, 6],
+  [TICKET('DON CEFERINO\nSUPERMERCADOS S.A.\n----------------\nTIQUE FACTURA B\nFecha: 16/11/2026\nYERBA 1KG  6.200,00\nCAFE 500G  9.850,00\n----------------\nTOTAL $ 24.000,00'), 1580, 560, -9],
+  [CHAT('te mando la foto del ticket de la nafta'), 120, 640, 3],
+  [MAIL('El Tornillo Feliz', 'RE: te paso las de la semana', ['scan0042.pdf', 'scan0043.pdf']), 1300, 760, 5],
+  [PDF('IMG_20261128_2201.jpg'), 600, 40, 11],
+  [TICKET('LOS TILOS S.R.L.\nESTACION DE SERVICIO\n----------------\nTIQUE\nNAFTA SUPER\n40,000 L\nTOTAL $ 52.400,00'), 560, 720, 8],
+  [MAIL('Mariana Quiroga', '(sin asunto)', ['IMG_2041.jpg', 'IMG_2042.jpg', 'IMG_2043.jpg']), 860, 820, -6],
+  [PDF('factura (3) copia final.pdf'), 1040, 30, -12],
+  [CHAT('¿llegaron las de noviembre?'), 1460, 340, -3],
+  [PDF('compras_nov_v2.zip'), 60, 360, 4],
+  [TICKET('FARMACIA SAN JORGE\n----------------\nTIQUE FACTURA B\nNro 0003-00004412\nTOTAL $ 17.200,00'), 330, 300, 7],
+];
+$('pps').innerHTML = PAPELES.map(([html], i) => `<div id="pp${i}" style="position:absolute;left:0;top:0">${html}</div>`).join('');
+
+const CAES = [['76451234567890', 'Factura A 0004-00012001'], ['76459876543210', 'Factura C 0001-00000077'], ['76452222233334', 'Nota de crédito A 0004-00000310'],
+  ['76453333344445', 'Factura A 0011-00004410'], ['76454444455556', 'Factura A 0002-00000881'], ['76455555566667', 'Factura A 0007-00098765'],
+  ['76456666677778', 'Factura A 0003-00002230'], ['76457777788889', 'Factura B 0006-00031877']];
+$('caeFilas').innerHTML = CAES.map(([cae, cb], i) => `<div class="fila-cae" id="fc${i}"><span class="mono" style="color:var(--suave)">${String(i + 1).padStart(2, '0')}</span><span class="mono">CAE ${cae}</span><span>${cb}</span><span class="estado-cae" id="ec${i}"></span></div>`).join('');
+
+const COLS = ['Fecha', 'Tipo', 'Número', 'CUIT emisor', 'Neto', 'IVA 21 %', 'IVA 10,5 %', 'Total'];
+const FILAS = [
+  ['03/11/2026', 'FA', '0004-00012001', '30-91919191-7', '480.000,00', '', '50.400,00', '530.400,00'],
+  ['05/11/2026', 'FA', '0011-00004410', '30-92929292-4', '240.000,00', '31.500,00', '9.450,00', '280.950,00'],
+  ['08/11/2026', 'FA', '0002-00000881', '30-93939393-1', '96.500,00', '20.265,00', '', '116.765,00'],
+  ['12/11/2026', 'FA', '0003-00002230', '30-82828282-0', '45.000,00', '9.450,00', '', '54.450,00'],
+  ['26/11/2026', 'FA', '0002-00000902', '30-93939393-1', '74.000,00', '15.540,00', '', '#¡VALOR!'],
+  ['', '', '', '', '', '', '', ''],
+];
+$('ivaTabla').innerHTML = `<tr>${COLS.map((c) => `<th>${c}</th>`).join('')}</tr>` + FILAS.map((f, i) => `<tr>${f.map((_, j) => `<td id="hc${i}_${j}"></td>`).join('')}</tr>`).join('');
+
+$('logoNombre').innerHTML = [...'FACTORUM'].map((l) => `<span class="letra">${l}</span>`).join('');
+const PASOS = [['1', 'QR de ARCA', 'el dato oficial'], ['2', 'Texto del PDF', 'controlado contra el QR'], ['3', 'OCR', 'fotos y tickets'], ['4', 'IA', 'opcional, último recurso']];
+$('leeCajas').innerHTML = PASOS.map(([n, tt, d], i) => `<div class="caja" id="cj${i}" style="left:${130 + i * 430}px;top:390px;width:370px;height:300px"><div class="n">${n}</div><div class="t">${tt}</div><div class="d">${d}</div></div>`
+  + (i < 3 ? `<div class="flecha" id="cf${i}" style="left:${505 + i * 430}px;top:538px;width:50px"></div>` : '')).join('');
+
+const CONTROLES = [['Neto + IVA + otros = total', 1], ['Dígito verificador del CUIT', 1], ['Letra contra tipo de comprobante', 1],
+  ['CAE presente y vigente a la emisión', 1], ['Duplicados y archivos repetidos', 1], ['QR contra el texto del PDF', 0]];
+$('ctLista').innerHTML = CONTROLES.map(([c], i) => `<div class="control" id="ct${i}"><span class="ic" id="cti${i}"></span><span>${c}</span></div>`).join('');
+const VEREDICTOS = [['ok', 'Válida'], ['mal', 'Emisor apócrifo'], ['mal', 'ARCA no la reconoce']];
+$('csV').innerHTML = VEREDICTOS.map(([k, v], i) => `<div class="veredicto ${k}" id="vd${i}">${(k === 'ok' ? CHECK : CRUZ).replace('<svg', '<svg width="34" height="34"')}${v}</div>`).join('');
+
+// Montaje: [escena de la grilla, captura, título, texto, ruta]. La última va en dos celulares.
+const MONTAJE = [
+  ['revision', 'revision', 'Cada dato dice de dónde salió', 'El original al lado y el origen de cada campo.', '/#comprobantes'],
+  ['libro', 'libro-iva', 'Arma el Libro IVA Digital', 'Compras, ventas e importaciones, listas para presentar.', '/#libro_iva'],
+  ['conciliacion', 'conciliacion', 'Concilia con Mis Comprobantes', 'Lo que coincide, lo que no y lo que falta.', '/#conciliacion'],
+  ['buscador', 'buscador', 'Encontrá cualquier cosa', 'Ctrl+K, desde cualquier pantalla.', '/#inicio'],
+  ['celular', null, 'También en el celular', 'Para revisar y aprobar desde donde estés.', ''],
+];
+const imgs = {};
+for (const k of ['revision', 'libro-iva', 'conciliacion', 'buscador', 'celular', 'celular-revision']) { const im = new Image(); im.src = `../../media/capturas/${k}.png`; imgs[k] = im; }
+$('tel1img').src = imgs['celular'].src; $('tel2img').src = imgs['celular-revision'].src;
+window.listo = () => Object.values(imgs).every((i) => i.complete && i.naturalWidth) && document.fonts.status === 'loaded';
+
+// ---------- el cuadro ----------
+function render(t) {
+  // Fondo: los renglones derivan lento; en el tema y el clímax laten con el pulso.
+  const latido = (t >= E.logo && t < E.tusdatos) || (t >= E.servidor && t < E.cierre) ? Math.exp(-((t % PULSO) / PULSO) * 4) : 0;
+  $('renglones').style.transform = `translateY(${-(t * 12) % 60}px) scale(${1 + latido * .01})`;
+  $('renglones').style.opacity = (.07 + latido * .06) * (t < E.logo ? .6 : 1);
+  $('progreso').style.width = `${(t / DUR) * 100}%`;
+  let fl = 0;
+  for (const e of G.escenas) {
+    const f = e.golpe === 3 ? (e.id === 'cierre' ? .45 : .7) : e.golpe === 2 ? .12 : 0;
+    if (f && t >= e.t) fl = Math.max(fl, f * Math.exp(-(t - e.t) * 6));
+  }
+  $('flash').style.opacity = fl;
+  // Temblor del caos, que crece hasta el corte.
+  const temblor = t >= .8 && t < E.hasta ? Math.pow(prog(t, .8, E.hasta), 2) : 0;
+  $('lienzo').style.transform = temblor ? `translate(${(hash(Math.floor(t * 30)) - .5) * 14 * temblor}px,${(hash(Math.floor(t * 30) + 7) - .5) * 10 * temblor}px)` : '';
+
+  // Fin de mes: los papeles llegan de todos lados.
+  let a = E.papeles, o = ventana(t, a, FIN.papeles, .5, .15);
+  $('papeles').style.opacity = o;
+  if (o) {
+    PAPELES.forEach(([, x, y, r], i) => {
+      const ini = a + .35 + i * .25;
+      const p = back(prog(t, ini, ini + .4));
+      const desde = (i % 4) - 1.5;
+      const dx = (1 - clamp(p)) * desde * 500, dy = (1 - clamp(p)) * (i % 2 ? 400 : -300);
+      const deriva = Math.sin(t * 1.3 + i) * 6;
+      ver($('pp' + i), clamp(p * 3), x + dx, y + dy + deriva, .7 + .3 * clamp(p), `rotate(${r + (1 - clamp(p)) * 25}deg)`);
+    });
+    $('ppTapa').style.opacity = .55;
+    const ph = easeOut(prog(t, a + .15, a + .8)); ver($('ppHora'), ph * .9, 0, (1 - ph) * 14);
+    const pt = easeOut(prog(t, a + .4, a + 1.3)); ver($('ppT'), pt, 0, (1 - pt) * 30, 1 + (t - a) * .012);
+  }
+
+  // Cada CAE, uno por uno.
+  a = E.cae; o = ventana(t, a, FIN.cae, .12, .12);
+  $('cae').style.opacity = o;
+  if (o) {
+    const pt = easeOut(prog(t, a, a + .35)); ver($('caeT'), pt, 0, (1 - pt) * -20);
+    const pp = easeOut(prog(t, a + .05, a + .4)); ver($('caePanel'), pp, 0, (1 - pp) * 50);
+    const paso = .16;
+    CAES.forEach((_, i) => {
+      const ini = a + .35 + i * paso;
+      const fila = $('fc' + i), est = $('ec' + i);
+      fila.classList.toggle('activa', t >= ini && t < ini + paso);
+      if (t < ini) { est.innerHTML = ''; est.className = 'estado-cae'; return; }
+      if (t < ini + paso * .8) { est.innerHTML = `<span class="rueda" style="transform:rotate(${t * 720}deg)"></span>consultando...`; est.className = 'estado-cae'; return; }
+      est.innerHTML = CHECK.replace('<svg', '<svg width="24" height="24"') + 'constatado'; est.className = 'estado-cae ok';
+    });
+    const hechas = CAES.filter((_, i) => t >= a + .35 + i * paso + paso * .8).length;
+    $('caeCuenta').textContent = `${hechas} de 412 constatados a mano · faltan ${412 - hechas}`;
+    ver($('caeCuenta'), easeOut(prog(t, a + .4, a + .7)));
+  }
+
+  // Y el Libro IVA, a mano.
+  a = E.iva; o = ventana(t, a, FIN.iva, .12, .12);
+  $('iva').style.opacity = o;
+  if (o) {
+    const pt = easeOut(prog(t, a, a + .35)); ver($('ivaT'), pt, 0, (1 - pt) * -20);
+    const ph = easeOut(prog(t, a + .05, a + .4)); ver($('ivaHoja'), ph, 0, (1 - ph) * 50, 1, `rotate(${(1 - ph) * -2}deg)`);
+    const total = FILAS.length * COLS.length;
+    const cuenta = Math.floor(prog(t, a + .3, a + 1.6) * total);
+    FILAS.forEach((f, i) => f.forEach((v, j) => {
+      const k = i * COLS.length + j, td = $(`hc${i}_${j}`);
+      if (k < cuenta) { td.innerHTML = v; td.className = v === '#¡VALOR!' ? 'err' : ''; }
+      else if (k === cuenta) { const n = Math.floor(((t * 30) % 1) * v.length); td.innerHTML = v.slice(0, n) + '<span class="cursor"></span>'; td.className = ''; }
+      else { td.innerHTML = ''; td.className = ''; }
+    }));
+    const pn = back(prog(t, a + 1.25, a + 1.6)); ver($('ivaNota'), clamp(pn), 0, 0, .7 + .3 * pn, 'rotate(-3deg)');
+  }
+
+  // Hasta ahora. Se apaga antes del golpe: ahí va el silencio de la música.
+  a = E.hasta; o = ventana(t, a + .1, FIN.hasta - .4, .35, .2);
+  $('hasta').style.opacity = o;
+  if (o) { const p = easeOut(prog(t, a, FIN.hasta)); ver($('hastaT'), 1, 0, 0, .96 + p * .08); $('hastaT').style.letterSpacing = `${-.02 + p * .04}em`; }
+
+  // FACTORUM, con el primer golpe grande.
+  a = E.logo; o = ventana(t, a, FIN.logo, .05, .3);
+  $('logo').style.opacity = o;
+  if (o) {
+    const pm = back(prog(t, a, a + .7)); ver($('logoMarca'), clamp(pm * 2), 0, 0, .55 + .45 * pm);
+    [...$('logoNombre').children].forEach((el, i) => { const p = easeOut(prog(t, a + .25 + i * .05, a + .75 + i * .05)); ver(el, p, 0, (1 - p) * 50); });
+    const pt = easeOut(prog(t, a + 1.0, a + 1.7)); ver($('logoTag'), pt, 0, (1 - pt) * 20);
+    $('logo').style.transform = `scale(${1 + prog(t, a, FIN.logo) * .03})`;
+  }
+
+  // Lo lee solo: una factura de ARCA con el QR y el texto; una foto, con OCR. La IA espera.
+  a = E.lee; o = ventana(t, a, FIN.lee, .25, .3);
+  $('lee').style.opacity = o;
+  if (o) {
+    const pt = back(prog(t, a, a + .5)); ver($('leeT'), clamp(pt), 0, 0, .8 + .2 * pt);
+    const f2 = a + 3.5;                       // empieza la foto
+    const luz = [t >= a + 1 && t < f2, t >= a + 1.5 && t < f2, t >= a + 4.5, false];
+    PASOS.forEach((_, i) => {
+      const p = easeOut(prog(t, a + .15 + i * .08, a + .55 + i * .08));
+      ver($('cj' + i), p, 0, (1 - p) * 40);
+      $('cj' + i).classList.toggle('luz', luz[i]);
+      const apagada = (t >= a + 1.5 && t < f2 && i >= 2) || (t >= f2 && i !== 2);
+      $('cj' + i).style.opacity = Math.min(p, apagada ? .45 : 1);
+      if (i < 3) {
+        const f1 = easeOut(prog(t, a + 1, a + 1.3)) * (i === 0 && t < f2 ? 1 : 0);
+        const ff = easeOut(prog(t, f2 + .5 + i * .3, f2 + .8 + i * .3)) * (t >= f2 && i < 2 ? 1 : 0);
+        $('cf' + i).style.transform = `scaleX(${Math.max(f1, ff)})`;
+      }
+    });
+    // La factura viaja del QR al texto y ahí se queda: con eso alcanza.
+    const pd = easeInOut(prog(t, a + .8, a + 1.6));
+    const od = easeOut(prog(t, a + .5, a + .8)) * (1 - easeOut(prog(t, f2 - .3, f2)));
+    ver($('leeDoc'), od, 278 + pd * 430, 260 - Math.sin(pd * Math.PI) * 60, 1, `rotate(${-6 + pd * 12}deg)`);
+    // La foto pasa por el QR y el texto, sin suerte, y cae en el OCR.
+    const pf = easeInOut(prog(t, f2 + .2, f2 + 1.0));
+    const of = easeOut(prog(t, f2, f2 + .3));
+    ver($('leeFoto'), of, 278 + pf * 860, 260 - Math.sin(pf * Math.PI) * 80, 1, `rotate(${8 - pf * 14}deg)`);
+    const p1 = easeOut(prog(t, a + 2, a + 2.4)) * (1 - easeOut(prog(t, f2 - .3, f2))); ver($('leeSub1'), p1, 0, (1 - p1) * 16);
+    const p2 = easeOut(prog(t, f2 + 1.1, f2 + 1.5)); ver($('leeSub2'), p2, 0, (1 - p2) * 16);
+  }
+
+  // Controla como un contador, y encuentra el adulterado.
+  a = E.controla; o = ventana(t, a, FIN.controla, .25, .25);
+  $('controla').style.opacity = o;
+  if (o) {
+    const pt = easeOut(prog(t, a, a + .4)); ver($('ctT'), pt, 0, (1 - pt) * -20);
+    CONTROLES.forEach(([, bien], i) => {
+      const ini = a + .3 + i * .3;
+      const p = easeOut(prog(t, ini, ini + .25));
+      ver($('ct' + i), p, (1 - p) * -40);
+      const marcado = t >= ini + .25;
+      $('ct' + i).className = 'control' + (marcado ? (bien ? ' ok' : ' mal') : '');
+      $('cti' + i).innerHTML = marcado ? (bien ? CHECK : CRUZ) : '';
+      $('ct' + i).style.color = !bien && marcado ? '#ffd9d6' : '';
+    });
+    const pn = back(prog(t, a + 2.3, a + 2.7)); ver($('ctNota'), clamp(pn), 0, 0, .8 + .2 * pn, 'rotate(-1.5deg)');
+  }
+
+  // Constata con ARCA, a través de Arcanum: válida, apócrifo, desconocida.
+  a = E.constata; o = ventana(t, a, FIN.constata, .25, .25);
+  $('constata').style.opacity = o;
+  if (o) {
+    const pt = easeOut(prog(t, a, a + .4)); ver($('csT'), pt, 0, (1 - pt) * -20);
+    const pf = easeOut(prog(t, a + .15, a + .5)); ver($('csF'), pf, (1 - pf) * -60);
+    const pa = back(prog(t, a + .3, a + .8)); ver($('csA'), clamp(pa), 0, 0, .7 + .3 * pa);
+    const pc = easeOut(prog(t, a + .5, a + .9)); ver($('csC'), pc, (1 - pc) * 60);
+    $('csF1').style.transform = `scaleX(${easeOut(prog(t, a + .45, a + .75))})`;
+    $('csF2').style.transform = `scaleX(${easeOut(prog(t, a + .7, a + 1.0))})`;
+    const pulso = (t * 2) % 1;
+    $('csF1').style.boxShadow = $('csF2').style.boxShadow = `0 0 ${8 + 22 * Math.sin(pulso * Math.PI)}px rgba(79,176,192,.8)`;
+    VEREDICTOS.forEach((_, i) => { const ini = a + 1.5 + i * .5; const p = back(prog(t, ini, ini + .35)); ver($('vd' + i), clamp(p), 0, (1 - clamp(p)) * 30, .7 + .3 * p); });
+  }
+
+  // Montaje: una pantalla por tramo, cada una en su golpe.
+  o = ventana(t, E.revision, FIN.celular, .25, .25);
+  $('montaje').style.opacity = o;
+  if (o) {
+    let k = 0;
+    MONTAJE.forEach(([id], i) => { if (t >= E[id]) k = i; });
+    const [id, captura, titulo, texto, ruta] = MONTAJE[k];
+    a = E[id]; const b = FIN[id];
+    const ultima = k === MONTAJE.length - 1;
+    $('mtN').textContent = `0${k + 1} / 0${MONTAJE.length}`;
+    $('mtH').textContent = titulo; $('mtP').textContent = texto;
+    const en = easeOut(prog(t, a, a + .3)), sa = ultima ? 0 : easeInOut(prog(t, b - .2, b));
+    const dir = k % 2 ? -1 : 1;
+    ver($('mtR'), en * (1 - sa), (1 - en) * -50 - sa * 40, 0);
+    if (captura) {
+      if ($('mtImg').dataset.k !== captura) { $('mtImg').src = imgs[captura].src; $('mtImg').dataset.k = captura;
+        $('mtImg').style.objectPosition = captura === 'buscador' ? '70% top' : 'left top'; }
+      $('mtUrl').textContent = 'factorum.tuestudio.com.ar' + ruta;
+      ver($('mtV'), en * (1 - sa), (1 - en) * 140 * dir + sa * -60, 0, .94 + .06 * en);
+      const kb = prog(t, a, b);
+      $('mtImg').style.transform = `scale(${1.03 + kb * .07}) translate(${-kb * 16}px,${-kb * 20}px)`;
+      $('tel1').style.opacity = 0; $('tel2').style.opacity = 0;
+    } else {
+      $('mtV').style.opacity = 0;
+      const p1 = easeOut(prog(t, a, a + .35)), p2 = easeOut(prog(t, a + .15, a + .5));
+      const sube = prog(t, a, b) * 24;
+      ver($('tel1'), p1, 0, (1 - p1) * 160 - sube, 1, 'rotate(-3deg)');
+      ver($('tel2'), p2, 0, (1 - p2) * 200 + 30 - sube, 1, 'rotate(3deg)');
+    }
+  }
+
+  // Tus datos. Se apaga antes del gran golpe.
+  a = E.tusdatos; o = ventana(t, a + .05, FIN.tusdatos - .4, .3, .2);
+  $('tusdatos').style.opacity = o;
+  if (o) { const p = prog(t, a, FIN.tusdatos); ver($('tdT'), 1, 0, 0, .9 + p * .18); }
+
+  // Tus datos. Tu servidor. Y tres cifras en el golpe siguiente.
+  a = E.servidor; o = ventana(t, a, FIN.cifras, .05, .3);
+  $('servidor').style.opacity = o;
+  if (o) {
+    const c = E.cifras;
+    const pt = back(prog(t, a, a + .5)), sube = easeInOut(prog(t, c - .35, c + .1));
+    ver($('svT'), clamp(pt * 2), 0, 400 - sube * 220, (.85 + .15 * pt) * (1 - sube * .12));
+    const ps = easeOut(prog(t, a + .9, a + 1.4)) * (1 - easeInOut(prog(t, c - .5, c - .2))); ver($('svSub'), ps, 0, 580 + (1 - ps) * 16);
+    ['c1', 'c2', 'c3'].forEach((id, i) => { const ini = c + i * .5; const p = back(prog(t, ini, ini + .45)); ver($(id), clamp(p), 0, (1 - clamp(p)) * 60, .85 + .15 * p); });
+  }
+
+  // Cierre: los dos hermanos, el nombre y el lugar.
+  a = E.cierre; o = ventana(t, a, DUR + 1, .2, 0) * (1 - easeInOut(prog(t, DUR - 1.4, DUR)));
+  $('cierre').style.opacity = o;
+  if (o) {
+    const pa = easeOut(prog(t, a, a + .9)); ver($('ciArc'), pa, (1 - pa) * -80, 0, .8 + .2 * pa);
+    const pf = back(prog(t, a + .25, a + 1.1)); ver($('ciFac'), clamp(pf), (1 - clamp(pf)) * 80, 0, .75 + .25 * pf);
+    $('ciLazo').style.transform = `scaleX(${easeOut(prog(t, a + .8, a + 1.4))})`;
+    const pn = easeOut(prog(t, a + 1.0, a + 1.8)); ver($('ciN'), pn, 0, (1 - pn) * 24);
+    const ps = easeOut(prog(t, a + 1.8, a + 2.6)); ver($('ciS'), ps, 0, (1 - ps) * 16);
+    const pu = easeOut(prog(t, a + 3.0, a + 3.8)); ver($('ciU'), pu, 0, (1 - pu) * 12);
+    const pe = easeOut(prog(t, a + 4.0, a + 4.9)); ver($('ciE'), pe);
+    const pl = easeOut(prog(t, a + 5.0, a + 5.9)); ver($('ciL'), pl * .7);
+    $('ciH').style.transform = `scale(${1 + prog(t, a, DUR) * .03})`;
+  }
+}
+window.render = render;
+window.DURACION = DUR;
+const q = new URLSearchParams(location.search);
+if (q.has('play')) { const t0 = performance.now(); const paso = () => { render((performance.now() - t0) / 1000 % DUR); requestAnimationFrame(paso); }; paso(); }
+else render(Number(q.get('t') || 0));
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+name: Proponer una mejora
+description: Una idea, un comprobante que no lee, o algo que le haría la vida más fácil al estudio.
+labels: ["mejora"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qué problema resuelve
+      description: Contanos la situación de todos los días que esto mejoraría.
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Cómo te lo imaginás
+      description: Cómo debería funcionar, desde la pantalla, la API o el chat.
+    validations:
+      required: true
+  - type: input
+    id: comprobante
+    attributes:
+      label: Tipo de comprobante o norma involucrada (si aplica)
+      placeholder: "tique factura A, despacho de importación, RG 4597..."
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas que consideraste
