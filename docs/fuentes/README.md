@@ -25,7 +25,7 @@ python -m playwright install chromium
 | 3. Portada | `python docs/fuentes/portada/portada.py` | `docs/media/portada.png` y `docs/media/social.jpg` |
 | 4. Guías | `python docs/fuentes/guias/guias.py` | `docs/guias/factorum-guia-instalacion.pdf` y `docs/guias/factorum-guia-uso.pdf` |
 | 5. Video | `python docs/fuentes/video/video.py` | `docs/media/factorum.mp4` (60 s, 1080p, con música) |
-| 6. Versión web y adelanto | `python docs/fuentes/video/web.py` y `python docs/fuentes/video/adelanto.py` | `docs/media/factorum-web.mp4` y `docs/media/adelanto.gif` |
+| 6. Versión web | `python docs/fuentes/video/web.py` | `docs/media/factorum-web.mp4` (no se guarda en el repo: se sube a GitHub, ver abajo) |
 | 7. Apagar la demo | `bash docs/fuentes/demo/demo.sh down` | |
 
 Los pasos 3 a 6 usan las capturas del paso 2. Las guías toman la versión del CHANGELOG (o la que se les pase como argumento). `comun.py` tiene lo que comparten los scripts de Python: las rutas, cómo abrir Chromium en castellano de Argentina (así las fechas de los formularios salen 25/11/2026) y dónde está ffmpeg.
@@ -87,15 +87,7 @@ El video dura 60 s, con ritmo de tráiler: el caos de fin de mes, el logo, «Lo 
 
 ### Video en el README
 
-GitHub solo reproduce dentro del README los videos subidos como adjunto, de hasta 10 MB. `video/web.py` arma esa versión (720p, unos 9 MB, con el logo como primer cuadro para que la vista previa no quede negra) en `docs/media/factorum-web.mp4`; con `--video` toma otro 1080p (por ejemplo, el de otra música). Se arrastra el archivo a un comentario de GitHub sin publicarlo, y el enlace `https://github.com/user-attachments/assets/...` que devuelve va solo en una línea del README, en lugar del adelanto animado (hoy el README muestra `adelanto.gif` con un enlace al mp4 de 1080p).
-
-### Adelanto animado
-
-```bash
-python docs/fuentes/video/adelanto.py
-```
-
-Toma un tramo del video (por defecto, el montaje de pantallas) y lo convierte en GIF con paleta optimizada.
+GitHub solo reproduce dentro del README los videos subidos como adjunto, de hasta 10 MB. `video/web.py` arma esa versión (720p, unos 9 MB, con el logo como primer cuadro para que la vista previa no quede negra) en `docs/media/factorum-web.mp4`; con `--video` toma otro 1080p (por ejemplo, el de otra música). Se arrastra el archivo a un comentario de GitHub sin publicarlo, y el enlace `https://github.com/user-attachments/assets/...` que devuelve va solo en una línea del README, arriba de la leyenda del video.
 
 ### Portada
 

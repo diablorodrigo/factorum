@@ -10,3 +10,6 @@ node_modules/
 docs/fuentes/demo/comprobantes/
 docs/fuentes/video/cuadro-*.png
 __pycache__/
+
+# Versión web del video: se genera con docs/fuentes/video/web.py y se sube a GitHub como adjunto
+/docs/media/factorum-web.mp4
