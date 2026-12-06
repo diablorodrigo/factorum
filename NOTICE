@@ -1,0 +1,17 @@
+Factorum — aviso de este fork
+=============================
+
+Este repositorio es un fork de Factorum, de Diego Parras
+(https://github.com/diegoparras/factorum), publicado bajo la licencia
+Apache License 2.0 (Apache-2.0). El texto de la licencia está en el
+archivo LICENSE.
+
+Lo mantiene Cristian Bernaldez (GitHub: diablorodrigo) para integrarlo
+con Contadores+ como servicio aparte, en la sección Compras y Libro IVA.
+La base es la versión upstream v0.11.4 (commit 1ecf0ef,
+1ecf0efa5fce583fba4abfd2137a3e9ecc12687f).
+
+«Factorum» es el nombre del proyecto del autor original. Este fork no
+reclama esa marca ni ningún otro derecho de marca sobre el nombre.
+
+Copyright 2026 Diego Parras — Escriba Suite
